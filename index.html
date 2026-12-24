@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -493,6 +493,35 @@
       .key-legends { font-size: 8.5px; }
     }
   </style>
+<style>
+html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#calculator{position:fixed;inset:0;width:100%;max-width:520px!important;height:100%;margin:0 auto;border-radius:0!important;border:0;display:flex;flex-direction:column;box-sizing:border-box;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:#20242b;touch-action:none}
+#calculator>*{flex:none}
+#calculator>div:last-child{flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:8px}
+#func-grid{flex:5;min-height:0;grid-auto-rows:minmax(0,1fr)}
+#num-grid{flex:4;min-height:0;grid-auto-rows:minmax(0,1fr)}
+#calculator .key-cell{display:flex;flex-direction:column;min-height:0}
+#calculator .calc-key{flex:1;height:auto!important;min-height:0}
+#lcd-top{touch-action:pan-x}
+#btn-manual{white-space:nowrap;background:#394150;color:#fff;border:1px solid #6b7280;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600}
+#drawer{position:fixed;inset:0;z-index:50;display:none;overflow-y:auto;overscroll-behavior:contain;background:var(--background);padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 16px);-webkit-user-select:text;user-select:text}
+#drawer.open{display:block}
+#drawer>*{margin-bottom:12px}
+#drawer-close{position:sticky;top:0;z-index:2;width:100%;padding:12px;border-radius:10px;background:#2f5f94;color:#fff;font-weight:700}
+</style>
+<style id="theme">
+#calculator,#calculator .calc-brand-strip{background:#0d1b2e!important}
+#calculator .lcd-bezel{background:#16294a;border-color:#2c4670}
+#calculator .lcd-screen{background:#dcecf5}
+#calculator .calc-key{background:#1f3658!important;color:#eef6ff!important;box-shadow:0 2px 0 #07101d}
+#num-grid .calc-key{background:#e8eef6!important;color:#0d1b2e!important;font-size:17px}
+#num-grid .key-cell:nth-child(5n+4) .calc-key,#num-grid .key-cell:nth-child(5n) .calc-key{background:#33517d!important;color:#fff!important}
+#num-grid .key-cell:nth-child(4),#num-grid .key-cell:nth-child(5){--x:0}
+#num-grid .key-cell:nth-child(4) .calc-key,#num-grid .key-cell:nth-child(5) .calc-key{background:#e4577a!important}
+#num-grid .key-cell:last-child .calc-key{background:#3ddbb0!important;color:#06231b!important}
+#func-grid .key-cell:nth-child(1) .calc-key{background:#ff9f5a!important;color:#2b1200!important}
+#func-grid .key-cell:nth-child(2) .calc-key{background:#8fd3ff!important;color:#05243a!important}
+</style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
   <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
@@ -2433,5 +2462,17 @@ A×L→V
       });
     }
   </script>
+<script>
+(function(){
+const calc=document.getElementById('calculator'),main=document.querySelector('main'),head=document.querySelector('header');
+const d=document.createElement('div');d.id='drawer';
+const x=document.createElement('button');x.id='drawer-close';x.type='button';x.textContent='✕ ปิด กลับไปเครื่องคิดเลข';
+d.append(x,head,...[...main.children].filter(c=>!c.contains(calc)));
+document.body.append(d);
+const b=document.createElement('button');b.id='btn-manual';b.type='button';b.textContent='📖 คู่มือ';
+const strip=calc.querySelector('.calc-brand-strip');strip.style.alignItems='center';strip.insertBefore(b,strip.lastElementChild);
+b.onclick=()=>d.classList.add('open');x.onclick=()=>d.classList.remove('open');
+})();
+</script>
 </body>
 </html>
