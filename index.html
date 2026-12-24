@@ -1772,9 +1772,9 @@ A×L→V
       { id: 'up', label: '▲', cls: 'k-func k-arrow', sLeg: '▼', action: () => replayHistory(state.shift ? 1 : -1) },
 
       // Row 2: Program & Memory controls
-      { id: 'file', label: 'FILE', cls: 'k-prog', sLeg: 'NEW', action: () => { switchPanelTab('programs'); } },
+      { id: 'file', label: 'FILE', cls: 'k-prog', sLeg: 'NEW', action: () => { document.getElementById('drawer').classList.add('open'); switchPanelTab('programs'); } },
       { id: 'run', label: 'RUN', cls: 'k-prog', action: () => startProgram(state.selectedProgId) },
-      { id: 'wrt', label: 'WRT', cls: 'k-prog', action: () => { switchPanelTab('programs'); document.getElementById('prog-code').focus(); } },
+      { id: 'wrt', label: 'WRT', cls: 'k-prog', action: () => saveFormula() },
       { id: 'sto', label: 'STO', cls: 'k-func', sLeg: 'FIX', action: () => pressSto() },
       { id: 'rcl', label: 'RCL', cls: 'k-func', sLeg: 'SCI', action: () => pressRcl() },
       { id: 'eng', label: 'ENG', cls: 'k-func', sLeg: 'NORM', action: () => pressEng() },
@@ -2216,6 +2216,20 @@ A×L→V
     document.querySelectorAll('.ptab-btn').forEach(btn => btn.addEventListener('click', () => switchPanelTab(btn.dataset.ptab)));
 
     // Programs CRUD
+    function saveFormula() {
+      const ex = state.expr.trim();
+      if (!ex) { alert('พิมพ์สูตรบนจอก่อน เช่น B×L×T แล้วกด WRT'); return; }
+      const vars = [...new Set(ex.replace(/Ans|Pol|Rec|Ran#|nCr|nPr|[a-z]{2,}/g, ' ').match(/[A-Z]/g) || [])];
+      const name = prompt('ตั้งชื่อสูตร', 'สูตร ' + (state.programs.length + 1));
+      if (!name) return;
+      const code = vars.map(v => '"' + v + '"?→' + v).concat('"=":' + ex + '▲').join('\n');
+      const id = 'p' + Date.now();
+      state.programs.push({ id, name, code });
+      state.selectedProgId = id;
+      savePrograms(); renderPrograms();
+      alert('บันทึกแล้ว กดปุ่ม RUN เพื่อใช้สูตร');
+    }
+
     function savePrograms() {
       try { localStorage.setItem(STORAGE_PROGS_KEY, JSON.stringify(state.programs)); } catch { /* ignore */ }
     }
