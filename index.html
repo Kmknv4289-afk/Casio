@@ -1,0 +1,2437 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="fx-4500PA" />
+  <meta name="theme-color" content="#24282e" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <title>Casio fx-4500PA — เครื่องคิดเลขวิทยาศาสตร์แบบเขียนโปรแกรมได้</title>
+  <meta name="description" content="โปรแกรมจำลองเครื่องคิดเลข Casio fx-4500PA หน้าจอ LCD 2 บรรทัด พร้อมระบบเขียนและรันโปรแกรม ฟังก์ชันตรีโกณมิติ Pol/Rec ตัวแปร A-Z และโหมดสถิติ SD" />
+  <style>
+
+    :root {
+      --background: #f3f5f8;
+      --foreground: #14181f;
+      --card: #ffffff;
+      --border: #d8dee6;
+      --muted-foreground: #5c6673;
+      --primary: #2a5380;
+      --primary-foreground: #ffffff;
+      --secondary: #eaeff5;
+      --success: #15803d;
+      --error: #dc2626;
+      --link: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #14171b;
+        --foreground: #eef2f6;
+        --card: #1d2127;
+        --border: #2f3640;
+        --muted-foreground: #9aa4b2;
+        --primary: #3b74b3;
+        --primary-foreground: #ffffff;
+        --secondary: #282e37;
+        --success: #4ade80;
+        --error: #f87171;
+        --link: #60a5fa;
+      }
+    }
+    html, body {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { background: transparent; border: 0; touch-action: manipulation; }
+    h1, h2, h3, p, ul { margin: 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      background: var(--secondary);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .min-h-screen { min-height: 100vh; }
+    .max-w-5xl { max-width: 64rem; }
+    .max-w-\[390px\] { max-width: 390px; }
+    .max-h-\[420px\] { max-height: 420px; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[140px\] { min-width: 140px; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .ml-auto { margin-left: auto; }
+    .ml-1 { margin-left: 0.25rem; }
+    .ml-2 { margin-left: 0.5rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-1\.5 { padding-top: 0.375rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-1\.5 { padding-bottom: 0.375rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pl-4 { padding-left: 1rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .flex { display: flex; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .items-baseline { align-items: baseline; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-x-1\.5 { column-gap: 0.375rem; }
+    .gap-y-1\.5 { row-gap: 0.375rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .hidden { display: none !important; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .border { border: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-b-2 { border-bottom-width: 2px; border-bottom-style: solid; border-bottom-color: transparent; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary) !important; }
+    .border-transparent { border-color: transparent; }
+    .border-white\/10 { border-color: rgba(255,255,255,0.1); }
+    .border-\[\#161e12\]\/15 { border-color: rgba(22,30,18,0.15); }
+    .border-amber-400\/40 { border-color: rgba(251,191,36,0.4); }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .bg-slate-800\/90 { background-color: rgba(30,41,59,0.92); }
+    .bg-red-600\/80 { background-color: rgba(220,38,38,0.85); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .text-\[var\(--link\)\] { color: var(--link); }
+    .text-white { color: #ffffff; }
+    .text-sky-200 { color: #bae6fd; }
+    .text-slate-300\/80 { color: rgba(203,213,225,0.85); }
+    .text-amber-100 { color: #fef3c7; }
+    .text-amber-300\/90 { color: rgba(252,211,77,0.92); }
+    .text-\[9\.5px\] { font-size: 9.5px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 14px; }
+    .text-base { font-size: 16px; }
+    .text-lg { font-size: 18px; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-black { font-weight: 900; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .leading-none { line-height: 1; }
+    .tracking-tight { letter-spacing: -0.02em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-\[0\.06em\] { letter-spacing: 0.06em; }
+    .tracking-\[0\.14em\] { letter-spacing: 0.14em; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .opacity-75 { opacity: 0.75; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .break-all { word-break: break-all; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .cursor-pointer { cursor: pointer; }
+    .list-disc { list-style-type: disc; }
+    .transition-colors { transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
+    .hover\:bg-\[var\(--secondary\)\]:hover { background-color: var(--secondary); }
+    .hover\:bg-red-500:hover { background-color: #ef4444; }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .focus\:outline-none:focus { outline: none; }
+    .focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--primary); }
+    @media (min-width: 640px) {
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:text-xl { font-size: 20px; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    /* ===== Authentic Casio fx-4500PA Hardware Chassis ===== */
+    .calc-shell {
+      background: linear-gradient(175deg, #32373e 0%, #24282e 22%, #1d2025 100%);
+      border: 1px solid #484f58;
+      border-radius: 22px 22px 26px 26px;
+      box-shadow:
+        0 20px 44px -12px rgba(0, 0, 0, 0.48),
+        0 2px 0 rgba(255, 255, 255, 0.08) inset,
+        0 -4px 10px rgba(0, 0, 0, 0.35) inset;
+      position: relative;
+      user-select: none;
+    }
+
+    .calc-brand-strip {
+      background: linear-gradient(180deg, #3d434c 0%, #2d3239 100%);
+      border-bottom: 1px solid #16181c;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .lcd-bezel {
+      background: linear-gradient(180deg, #16191d 0%, #2c3138 100%);
+      border: 1px solid #4b525c;
+      border-radius: 10px;
+      padding: 9px;
+      box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.5) inset,
+        0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .lcd-screen {
+      background: linear-gradient(180deg, #c6d3b6 0%, #b8c7a6 100%);
+      color: #161e12;
+      border-radius: 5px;
+      border: 2px solid #8a977c;
+      box-shadow:
+        0 2px 8px rgba(24, 34, 18, 0.28) inset,
+        0 0 0 1px rgba(0, 0, 0, 0.2);
+      font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .lcd-screen.backlight {
+      background: linear-gradient(180deg, #d7edd0 0%, #c1e4ba 100%);
+      box-shadow:
+        0 0 18px rgba(130, 220, 140, 0.45),
+        0 2px 6px rgba(20, 48, 22, 0.2) inset;
+    }
+
+    .lcd-ind {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #1a2415;
+      opacity: 0.14;
+      line-height: 1;
+      transition: opacity 0.1s ease;
+    }
+    .lcd-ind.on {
+      opacity: 0.96;
+    }
+    .lcd-ind.badge.on {
+      background: #1a2415;
+      color: #c5d2b5;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .lcd-screen.backlight .lcd-ind.badge.on {
+      color: #c9ecc2;
+    }
+
+    .lcd-matrix-line {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+      min-height: 24px;
+      white-space: pre;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .lcd-matrix-line::-webkit-scrollbar { display: none; }
+
+    .lcd-result-line {
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      min-height: 33px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lcd-cursor {
+      display: inline-block;
+      width: 9px;
+      height: 16px;
+      background: #161e12;
+      vertical-align: -2px;
+      margin: 0 1px;
+      animation: lcdBlink 0.95s steps(1) infinite;
+    }
+    .lcd-cursor.ins {
+      width: 3px;
+    }
+    @keyframes lcdBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.12; }
+    }
+
+    /* Keycaps & Legends */
+    .key-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .key-legends {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      min-height: 13px;
+      padding: 0 2px;
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .leg-s { color: #f2c057; }
+    .leg-a { color: #67d4dc; }
+    .leg-c { color: #c7ced6; margin: 0 auto; }
+
+    .calc-key {
+      border: 0;
+      border-radius: 6px;
+      height: 34px;
+      width: 100%;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.06s ease, filter 0.1s ease, box-shadow 0.08s ease;
+      position: relative;
+      outline: none;
+    }
+    .calc-key:active, .calc-key.pressed {
+      transform: translateY(1.5px);
+      filter: brightness(0.92);
+    }
+    .calc-key:focus-visible {
+      outline: 2px solid #f2c057;
+      outline-offset: 1px;
+    }
+
+    .k-func {
+      background: linear-gradient(180deg, #434952 0%, #31363e 100%);
+      color: #f3f5f7;
+      box-shadow: 0 2.5px 0 #171a1f, 0 1px 0 rgba(255,255,255,0.12) inset;
+    }
+    .k-func:active, .k-func.pressed {
+      box-shadow: 0 0.5px 0 #171a1f;
+    }
+
+    .k-shift {
+      background: linear-gradient(180deg, #d79a30 0%, #b57a1a 100%);
+      color: #16120a;
+      box-shadow: 0 2.5px 0 #63410a, 0 1px 0 rgba(255,255,255,0.28) inset;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .k-shift.active {
+      box-shadow: 0 0 0 2px #ffe08a, 0 2.5px 0 #63410a;
+      filter: brightness(1.12);
+    }
+
+    .k-alpha {
+      background: linear-gradient(180deg, #328c98 0%, #236b75 100%);
+      color: #f0fdff;
+      box-shadow: 0 2.5px 0 #133f45, 0 1px 0 rgba(255,255,255,0.2) inset;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .k-alpha.active {
+      box-shadow: 0 0 0 2px #91f1fc, 0 2.5px 0 #133f45;
+      filter: brightness(1.12);
+    }
+
+    .k-prog {
+      background: linear-gradient(180deg, #3c4756 0%, #2a3340 100%);
+      color: #dbe8f8;
+      box-shadow: 0 2.5px 0 #141921, 0 1px 0 rgba(255,255,255,0.12) inset;
+      font-size: 11px;
+    }
+
+    .k-num {
+      height: 41px;
+      background: linear-gradient(180deg, #d5d9de 0%, #b8bec6 100%);
+      color: #15181c;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 3px 0 #5b626b, 0 1px 0 rgba(255,255,255,0.55) inset;
+    }
+    .k-num:active, .k-num.pressed {
+      box-shadow: 0 1px 0 #5b626b;
+    }
+
+    .k-op {
+      height: 41px;
+      background: linear-gradient(180deg, #4b525c 0%, #373d46 100%);
+      color: #f8fafc;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 3px 0 #181b20, 0 1px 0 rgba(255,255,255,0.14) inset;
+    }
+
+    .k-clear {
+      height: 41px;
+      background: linear-gradient(180deg, #cf624a 0%, #ad4631 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 3px 0 #622417, 0 1px 0 rgba(255,255,255,0.22) inset;
+    }
+
+    .k-exe {
+      height: 41px;
+      background: linear-gradient(180deg, #3c70a8 0%, #2a5380 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 0 3px 0 #152e4a, 0 1px 0 rgba(255,255,255,0.22) inset;
+    }
+
+    .k-arrow {
+      font-size: 13px;
+    }
+
+    .code-area {
+      font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      tab-size: 2;
+    }
+
+    .panel-tab {
+      display: none;
+    }
+    .panel-tab.active {
+      display: block;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (max-width: 420px) {
+      .calc-shell { border-radius: 16px; }
+      .lcd-result-line { font-size: 23px; }
+      .lcd-matrix-line { font-size: 14px; }
+      .calc-key { font-size: 11px; height: 32px; }
+      .k-num, .k-op, .k-clear, .k-exe { height: 39px; }
+      .key-legends { font-size: 8.5px; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <!-- Page Header -->
+    <header class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+      <div>
+        <h1 class="text-lg sm:text-xl font-semibold tracking-tight">เครื่องคิดเลข Casio fx-4500PA (จำลอง)</h1>
+        <p class="text-xs text-[var(--muted-foreground)]">รองรับสูตรคำนวณ 2 บรรทัด, SHIFT/ALPHA, ตัวแปร A–Z, Pol/Rec, DMS, โหมดสถิติ SD และเขียน/รันโปรแกรมได้จริง</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-backlight" type="button"
+          class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:bg-[var(--secondary)] cursor-pointer transition-colors">
+          💡 ไฟหน้าจอ
+        </button>
+        <button id="btn-sound" type="button"
+          class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:bg-[var(--secondary)] cursor-pointer transition-colors">
+          🔊 เสียงปุ่ม: ปิด
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Layout -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left: Physical Calculator -->
+      <div class="lg:col-span-5 flex justify-center">
+        <section id="calculator" class="calc-shell w-full max-w-[390px] overflow-hidden" aria-label="เครื่องคิดเลข Casio fx-4500PA">
+
+          <!-- Brand Strip -->
+          <div class="calc-brand-strip px-4 pt-3 pb-2.5 flex items-baseline justify-between gap-2">
+            <div>
+              <div class="text-white font-black tracking-[0.14em] text-base leading-none">CASIO</div>
+              <div class="text-[10px] tracking-[0.06em] text-slate-300/80 mt-0.5 font-semibold">DOT MATRIX LCD · PROGRAMMABLE</div>
+            </div>
+            <div class="text-right">
+              <div class="text-sky-200 font-bold text-sm tracking-wide leading-none">fx-4500PA</div>
+              <div class="text-[9.5px] text-amber-300/90 font-semibold mt-0.5">2-LINE · 1103 STEPS</div>
+            </div>
+          </div>
+
+          <!-- LCD Section -->
+          <div class="px-3.5 pt-3 pb-2">
+            <div class="lcd-bezel">
+              <div id="lcd-screen" class="lcd-screen px-2.5 py-2 flex flex-col justify-between gap-1">
+                <!-- Status Indicators -->
+                <div class="flex items-center justify-between gap-1 border-b border-[#161e12]/15 pb-1">
+                  <div class="flex items-center gap-1.5">
+                    <span id="ind-s" class="lcd-ind badge">S</span>
+                    <span id="ind-a" class="lcd-ind badge">A</span>
+                    <span id="ind-sto" class="lcd-ind">STO</span>
+                    <span id="ind-rcl" class="lcd-ind">RCL</span>
+                    <span id="ind-hyp" class="lcd-ind">HYP</span>
+                    <span id="ind-m" class="lcd-ind">M</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span id="ind-sd" class="lcd-ind badge">SD</span>
+                    <span id="ind-wrt" class="lcd-ind badge">WRT</span>
+                    <span id="ind-run" class="lcd-ind badge">RUN</span>
+                    <span id="ind-fmt" class="lcd-ind">FIX</span>
+                    <span id="ind-ang" class="lcd-ind on">DEG</span>
+                  </div>
+                </div>
+
+                <!-- Top Dot-Matrix Line -->
+                <div id="lcd-top" class="lcd-matrix-line" aria-live="polite"></div>
+
+                <!-- Bottom Numeric Result Line -->
+                <div class="flex items-baseline justify-between gap-2">
+                  <span id="lcd-sub" class="text-[11px] font-semibold opacity-75 truncate"></span>
+                  <div class="flex items-baseline justify-end shrink-0 ml-auto">
+                    <span id="lcd-main" class="lcd-result-line" aria-live="polite">0</span>
+                    <span id="lcd-exp" class="text-xs font-bold ml-1 tabular-nums leading-none"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Program Prompt Bar (visible when running a program expecting input) -->
+          <div id="run-prompt-bar" class="hidden px-3.5 pb-1.5">
+            <div class="rounded-lg bg-slate-800/90 border border-amber-400/40 px-3 py-2 flex items-center justify-between gap-2 text-xs text-amber-100">
+              <span id="run-prompt-label" class="truncate font-medium">กำลังรอค่า...</span>
+              <button id="btn-stop-prog" type="button" class="px-2 py-0.5 rounded bg-red-600/80 text-white text-[11px] font-semibold hover:bg-red-500 cursor-pointer shrink-0">หยุด</button>
+            </div>
+          </div>
+
+          <!-- Keypad -->
+          <div class="px-3.5 pt-1.5 pb-4 space-y-2.5">
+            <!-- Function Keys (6 columns × 5 rows) -->
+            <div id="func-grid" class="grid grid-cols-6 gap-x-1.5 gap-y-1.5"></div>
+
+            <!-- Thin separator between scientific and numeric keypad -->
+            <div class="border-t border-white/10 pt-1"></div>
+
+            <!-- Numeric Keypad (5 columns × 4 rows) -->
+            <div id="num-grid" class="grid grid-cols-5 gap-x-1.5 gap-y-1.5"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: Side Companion Panel -->
+      <aside class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden min-w-0">
+        <!-- Tabs -->
+        <nav aria-label="แผงเสริม" class="flex border-b border-[var(--border)] overflow-x-auto whitespace-nowrap no-scrollbar px-2 pt-1.5 gap-1">
+          <button type="button" data-ptab="programs" class="ptab-btn px-3 py-2 text-xs font-medium border-b-2 cursor-pointer transition-colors">
+            โปรแกรม (FILE)
+          </button>
+          <button type="button" data-ptab="history" class="ptab-btn px-3 py-2 text-xs font-medium border-b-2 cursor-pointer transition-colors">
+            ประวัติ / ผลรัน
+          </button>
+          <button type="button" data-ptab="vars" class="ptab-btn px-3 py-2 text-xs font-medium border-b-2 cursor-pointer transition-colors">
+            ตัวแปร &amp; สถิติ
+          </button>
+          <button type="button" data-ptab="guide" class="ptab-btn px-3 py-2 text-xs font-medium border-b-2 cursor-pointer transition-colors">
+            คู่มือปุ่ม
+          </button>
+        </nav>
+
+        <div class="p-4 sm:p-5">
+          <!-- PROGRAMS TAB -->
+          <div id="ptab-programs" class="panel-tab active space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-semibold">คลังโปรแกรมในเครื่อง</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">คลิกเลือกโปรแกรมแล้วกด <strong>RUN</strong> เพื่อเริ่มคำนวณบนหน้าจอ LCD</p>
+              </div>
+              <button id="btn-new-prog" type="button"
+                class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 cursor-pointer">
+                + โปรแกรมใหม่
+              </button>
+            </div>
+
+            <div id="prog-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+
+            <!-- Editor -->
+            <div class="border border-[var(--border)] rounded-xl p-3.5 space-y-2.5 bg-[var(--background)]">
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="prog-name" type="text" maxlength="16" placeholder="ชื่อโปรแกรม (เช่น SURV-POL)"
+                  class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold flex-1 min-w-[140px] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+                <button id="btn-run-selected" type="button"
+                  class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 cursor-pointer">
+                  ▶ RUN บนเครื่อง
+                </button>
+                <button id="btn-save-prog" type="button"
+                  class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:bg-[var(--secondary)] cursor-pointer">
+                  บันทึก
+                </button>
+                <button id="btn-del-prog" type="button"
+                  class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--error)] text-xs font-medium hover:bg-[var(--secondary)] cursor-pointer">
+                  ลบ
+                </button>
+              </div>
+
+              <input id="prog-desc" type="text" maxlength="80" placeholder="คำอธิบายสั้นๆ (ไม่บังคับ)"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+
+              <textarea id="prog-code" rows="8" spellcheck="false"
+                class="code-area w-full px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+                <span id="prog-steps-info">0 steps</span>
+                <span id="prog-status-msg" class="text-[var(--success)] font-medium"></span>
+              </div>
+
+              <details class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+                <summary class="cursor-pointer font-medium text-[var(--foreground)]">ดูไวยากรณ์โปรแกรมที่รองรับ</summary>
+                <ul class="mt-2 space-y-1 pl-4 list-disc">
+                  <li><code>"ข้อความ"?→A</code> หรือ <code>?→A</code> — ถามค่าใส่ตัวแปร <code>A</code>–<code>Z</code></li>
+                  <li><code>A+B→C</code> หรือ <code>C=A+B</code> — คำนวณแล้วเก็บไว้ในตัวแปร <code>C</code></li>
+                  <li><code>"ป้าย": นิพจน์▲</code> — แสดงผลลัพธ์และหยุดรอให้กด <code>EXE</code></li>
+                  <li><code>เงื่อนไข =&gt; คำสั่ง</code> — เช่น <code>D&lt;0 =&gt; Goto 1</code> หรือ <code>Z&lt;0 =&gt; Z+360→Z</code></li>
+                  <li><code>Lbl 1</code> / <code>Goto 1</code> / <code>Stop</code> — กระโดดไปตำแหน่งป้ายหรือจบโปรแกรม</li>
+                </ul>
+              </details>
+            </div>
+          </div>
+
+          <!-- HISTORY TAB -->
+          <div id="ptab-history" class="panel-tab space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-semibold">ประวัติการคำนวณและผลรันโปรแกรม</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">คลิกที่รายการใดก็ได้เพื่อดึงสูตรกลับขึ้นไปแก้ไขบนหน้าจอ LCD</p>
+              </div>
+              <button id="btn-clear-hist" type="button"
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--secondary)] cursor-pointer">
+                ล้างประวัติ
+              </button>
+            </div>
+            <div id="history-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- VARIABLES & STATS TAB -->
+          <div id="ptab-vars" class="panel-tab space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-semibold">หน่วยความจำตัวแปร (A–Z, Ans, M)</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">คลิกที่ตัวแปรเพื่อแทรกลงในสูตรคำนวณทันที</p>
+              </div>
+              <button id="btn-clear-vars" type="button"
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--secondary)] cursor-pointer">
+                รีเซ็ตเป็น 0 ทั้งหมด
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs" id="vars-special"></div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs" id="vars-grid"></div>
+
+            <!-- SD Mode Panel -->
+            <div class="border-t border-[var(--border)] pt-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-semibold">ข้อมูลโหมดสถิติ (SD)</h3>
+                  <p class="text-xs text-[var(--muted-foreground)]">กด <code>MODE</code> เพื่อสลับเข้า SD แล้วพิมพ์ตัวเลขกด <code>EXE</code> (หรือปุ่ม <code>DT</code>) เพื่อเพิ่มข้อมูล</p>
+                </div>
+                <button id="btn-clear-sd" type="button"
+                  class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs hover:bg-[var(--secondary)] cursor-pointer">
+                  ล้างข้อมูล SD
+                </button>
+              </div>
+              <div id="sd-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+              <div id="sd-values" class="text-xs text-[var(--muted-foreground)] font-mono break-all"></div>
+            </div>
+          </div>
+
+          <!-- GUIDE TAB -->
+          <div id="ptab-guide" class="panel-tab space-y-4 text-xs">
+            <div class="space-y-2">
+              <h2 class="text-sm font-semibold">การใช้งานปุ่มสำคัญ (สไตล์ fx-4500PA)</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="border border-[var(--border)] rounded-lg p-3 space-y-1">
+                  <div class="font-semibold text-[var(--foreground)]">SHIFT (สีเหลืองอำพัน)</div>
+                  <p class="text-[var(--muted-foreground)]">กดก่อนกดปุ่มที่มีตัวอักษรสีเหลืองด้านบนซ้าย เช่น <code>sin⁻¹</code>, <code>10ˣ</code>, <code>eˣ</code>, <code>³√</code>, <code>!</code>, <code>Rec(</code>, <code>π</code></p>
+                </div>
+                <div class="border border-[var(--border)] rounded-lg p-3 space-y-1">
+                  <div class="font-semibold text-[var(--foreground)]">ALPHA (สีฟ้าเขียว)</div>
+                  <p class="text-[var(--muted-foreground)]">กดก่อนปุ่มที่มีตัวอักษรสีฟ้าด้านบนขวาเพื่อพิมพ์ตัวแปร <code>A</code>–<code>F</code>, <code>X</code>, <code>Y</code>, <code>M</code> หรือเลือกจากแท็บตัวแปร</p>
+                </div>
+                <div class="border border-[var(--border)] rounded-lg p-3 space-y-1">
+                  <div class="font-semibold text-[var(--foreground)]">STO / RCL</div>
+                  <p class="text-[var(--muted-foreground)]">เก็บค่าล่าสุดลงตัวแปร เช่น คำนวณเสร็จกด <code>STO</code> → กดปุ่มตัวแปร <code>A</code> หรือกด <code>RCL</code> → <code>A</code> เพื่อเรียกค่า</p>
+                </div>
+                <div class="border border-[var(--border)] rounded-lg p-3 space-y-1">
+                  <div class="font-semibold text-[var(--foreground)]">MODE (สลับมุม / รูปแบบเลข)</div>
+                  <p class="text-[var(--muted-foreground)]">กด <code>MODE</code> แล้วเลือกหมายเลข: <code>1</code> COMP, <code>2</code> SD, <code>4</code> DEG, <code>5</code> RAD, <code>6</code> GRA, <code>7</code> FIX, <code>8</code> SCI, <code>9</code> NORM</p>
+                </div>
+                <div class="border border-[var(--border)] rounded-lg p-3 space-y-1">
+                  <div class="font-semibold text-[var(--foreground)]">Pol(x, y) และ Rec(r, θ)</div>
+                  <p class="text-[var(--muted-foreground)]">แปลงพิกัดฉาก↔เชิงขั้ว เช่น <code>Pol(3,4)</code> ได้ <code>5</code> (เก็บที่ <code>X</code>) และมุม <code>53.13°</code> (เก็บที่ <code>Y</code>)</p>
+                </div>
+                <div class="border border-[var(--border)] rounded-lg p-3 space-y-1">
+                  <div class="font-semibold text-[var(--foreground)]">°'" (DMS)</div>
+                  <p class="text-[var(--muted-foreground)]">แปลงทศนิยมองศาเป็น องศา-ลิปดา-ฟิลิปดา หรือพิมพ์ <code>36°30'15"</code> แล้วกด <code>EXE</code></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2 border-t border-[var(--border)] pt-3">
+              <h3 class="text-sm font-semibold">คีย์ลัดแป้นพิมพ์คอมพิวเตอร์</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[var(--muted-foreground)]">
+                <div><code>0–9 .</code> — ป้อนตัวเลข</div>
+                <div><code>+ - * / ^</code> — ตัวดำเนินการ</div>
+                <div><code>( ) ,</code> — วงเล็บ / จุลภาค</div>
+                <div><code>Enter</code> — กด <code>EXE</code></div>
+                <div><code>Backspace</code> — กด <code>DEL</code></div>
+                <div><code>Esc</code> — กด <code>AC</code></div>
+                <div><code>← →</code> — เลื่อนเคอร์เซอร์</div>
+                <div><code>↑ ↓</code> — ย้อนดูสูตรเดิม</div>
+                <div><code>a–z</code> — พิมพ์ตัวแปร <code>A–Z</code></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. State & Default Programs
+    // =========================================================================
+    const STORAGE_PROGS_KEY = 'casio_fx4500pa_programs_v1';
+    const STORAGE_HIST_KEY = 'casio_fx4500pa_history_v1';
+
+    const DEFAULT_PROGRAMS = [
+      {
+        id: 'p_surv_pol',
+        name: 'SURV-POL',
+        desc: 'แปลง dN, dE → ระยะทาง (Dist) และมุมแอซิมัท (Az°)',
+        code: `# แปลงพิกัดฉากเป็นระยะและ Azimuth (โหมด DEG)
+"dN"?→A
+"dE"?→B
+Pol(A,B)
+X→D
+Y→Z
+Z<0 => Z+360→Z
+"Dist=": D▲
+"Az°=": Z▲`
+      },
+      {
+        id: 'p_quad',
+        name: 'QUAD-EQ',
+        desc: 'แก้สมการกำลังสอง ax² + bx + c = 0',
+        code: `# สมการกำลังสอง ax²+bx+c=0
+"a"?→A
+"b"?→B
+"c"?→C
+B²-4×A×C→D
+D<0 => Goto 1
+(-B+√D)÷(2×A)→X
+(-B-√D)÷(2×A)→Y
+"x1=": X▲
+"x2=": Y▲
+Stop
+Lbl 1
+"No Real Root": D▲`
+      },
+      {
+        id: 'p_cyl',
+        name: 'CYL-VOL',
+        desc: 'พื้นที่หน้าตัด (m²) และปริมาตรท่อ/ทรงกระบอก (m³)',
+        code: `# คำนวณพื้นที่และปริมาตรทรงกระบอก
+"Diam(m)"?→D
+"Len(m)"?→L
+π×(D÷2)²→A
+A×L→V
+"Area=": A▲
+"Vol=": V▲`
+      },
+      {
+        id: 'p_tri',
+        name: 'TRI-AREA',
+        desc: 'พื้นที่สามเหลี่ยมจากความยาว 3 ด้าน (สูตร Heron)',
+        code: `# พื้นที่สามเหลี่ยมจากด้าน a, b, c
+"Side a"?→A
+"Side b"?→B
+"Side c"?→C
+(A+B+C)÷2→S
+√(S×(S-A)×(S-B)×(S-C))→R
+"Area=": R▲`
+      }
+    ];
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    const state = {
+      expr: '',
+      cursor: 0,
+      insMode: false,
+      lastResult: 0,
+      lastDisplay: '0',
+      lastExp: '',
+      subText: '',
+      error: null,
+      shift: false,
+      alpha: false,
+      hyp: false,
+      stoPending: false,
+      rclPending: false,
+      modeMenu: null, // null | 'main' | 'fix' | 'sci'
+      calcMode: 'COMP', // 'COMP' | 'SD'
+      angleMode: 'DEG', // 'DEG' | 'RAD' | 'GRA'
+      fmtMode: 'NORM',  // 'NORM' | 'FIX' | 'SCI' | 'ENG'
+      fmtDigits: 4,
+      dmsView: false,
+      vars: Object.fromEntries(Array.from({ length: 26 }, (_, i) => [String.fromCharCode(65 + i), 0])),
+      ans: 0,
+      mem: 0,
+      sdData: [],
+      history: loadJSON(STORAGE_HIST_KEY, []),
+      histIdx: -1,
+      justEvaluated: false,
+      backlight: false,
+      soundOn: false,
+      programs: loadJSON(STORAGE_PROGS_KEY, DEFAULT_PROGRAMS),
+      selectedProgId: null,
+      // Runner state
+      runner: null // { prog, stmts, labels, pc, status: 'prompt'|'disp', promptVar, promptLabel, dispLabel, dispVal, steps }
+    };
+
+    if (!state.programs.length) state.programs = structuredClone(DEFAULT_PROGRAMS);
+    state.selectedProgId = state.programs[0].id;
+
+    // Optional soft key click beep using Web Audio API
+    let audioCtx = null;
+    function beep(freq = 880, dur = 0.025) {
+      if (!state.soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.value = freq;
+        gain.gain.value = 0.02;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch { /* ignore */ }
+    }
+
+    // =========================================================================
+    // 2. Angle & Math Helpers
+    // =========================================================================
+    function toRad(x) {
+      if (state.angleMode === 'DEG') return x * Math.PI / 180;
+      if (state.angleMode === 'GRA') return x * Math.PI / 200;
+      return x;
+    }
+    function fromRad(r) {
+      if (state.angleMode === 'DEG') return r * 180 / Math.PI;
+      if (state.angleMode === 'GRA') return r * 200 / Math.PI;
+      return r;
+    }
+    function cleanFloat(n) {
+      if (!Number.isFinite(n)) return n;
+      if (Math.abs(n) < 1e-13) return 0;
+      return Number(n.toPrecision(12));
+    }
+    function factorial(n) {
+      if (n < 0 || !Number.isInteger(n) || n > 170) throw new Error('Math ERROR');
+      let r = 1;
+      for (let i = 2; i <= n; i++) r *= i;
+      return r;
+    }
+    function nCr(n, r) {
+      if (n < 0 || r < 0 || r > n || !Number.isInteger(n) || !Number.isInteger(r)) throw new Error('Math ERROR');
+      r = Math.min(r, n - r);
+      let res = 1;
+      for (let i = 1; i <= r; i++) res = res * (n - r + i) / i;
+      return Math.round(res);
+    }
+    function nPr(n, r) {
+      if (n < 0 || r < 0 || r > n || !Number.isInteger(n) || !Number.isInteger(r)) throw new Error('Math ERROR');
+      let res = 1;
+      for (let i = 0; i < r; i++) res *= (n - i);
+      return Math.round(res);
+    }
+
+    function toDMS(deg) {
+      const sign = deg < 0 ? '-' : '';
+      const abs = Math.abs(deg);
+      const d = Math.floor(abs);
+      const mFull = (abs - d) * 60;
+      let m = Math.floor(mFull);
+      let s = cleanFloat((mFull - m) * 60);
+      if (s >= 60) { s -= 60; m += 1; }
+      let df = d;
+      if (m >= 60) { m -= 60; df += 1; }
+      return `${sign}${df}°${String(m).padStart(2, '0')}'${s.toFixed(2).padStart(5, '0')}"`;
+    }
+
+    function formatResult(val) {
+      if (typeof val !== 'number' || Number.isNaN(val)) return { main: 'Math ERROR', exp: '' };
+      if (!Number.isFinite(val)) return { main: 'Math ERROR', exp: '' };
+      val = cleanFloat(val);
+      if (Object.is(val, -0)) val = 0;
+
+      if (state.fmtMode === 'FIX') {
+        if (Math.abs(val) >= 1e10) {
+          const [m, e] = val.toExponential(Math.max(0, Math.min(9, state.fmtDigits))).split('e');
+          return { main: m, exp: `×10^${Number(e)}` };
+        }
+        return { main: val.toFixed(state.fmtDigits), exp: '' };
+      }
+
+      if (state.fmtMode === 'SCI') {
+        const [m, e] = val.toExponential(Math.max(0, Math.min(9, state.fmtDigits))).split('e');
+        return { main: m, exp: `×10^${Number(e)}` };
+      }
+
+      if (state.fmtMode === 'ENG') {
+        if (val === 0) return { main: '0', exp: '' };
+        const exp = Math.floor(Math.log10(Math.abs(val)) / 3) * 3;
+        const mant = cleanFloat(val / Math.pow(10, exp));
+        return { main: String(Number(mant.toPrecision(10))), exp: exp === 0 ? '' : `×10^${exp}` };
+      }
+
+      // NORM
+      const abs = Math.abs(val);
+      if (abs !== 0 && (abs >= 1e10 || abs < 1e-9)) {
+        const [m, e] = val.toExponential(9).split('e');
+        return { main: m.replace(/\.?0+$/, ''), exp: `×10^${Number(e)}` };
+      }
+      const s = String(Number(val.toPrecision(10)));
+      return { main: s, exp: '' };
+    }
+
+    // =========================================================================
+    // 3. Tokenizer & Recursive-Descent Parser (No eval!)
+    // =========================================================================
+    const MULTI_FUNCS = [
+      'asinh', 'acosh', 'atanh', 'sin⁻¹', 'cos⁻¹', 'tan⁻¹',
+      'asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh',
+      'sqrt', 'cbrt', 'Ran#', 'Ans', 'Pol', 'Rec',
+      'log', 'sin', 'cos', 'tan', 'abs', 'int', 'frac', 'rnd', 'exp', 'ln',
+      '10^', 'e^', '³√', '√', 'π'
+    ];
+
+    function tokenize(input) {
+      const s = input
+        .replace(/→/g, '->')
+        .replace(/×/g, '*')
+        .replace(/÷/g, '/')
+        .replace(/−/g, '-')
+        .replace(/≠/g, '!=')
+        .replace(/≤/g, '<=')
+        .replace(/≥/g, '>=')
+        .replace(/\s+/g, '');
+
+      const tokens = [];
+      let i = 0;
+
+      while (i < s.length) {
+        const ch = s[i];
+
+        // Number literal (with optional E exponent, e.g. 1.5E-4)
+        if (/[0-9.]/.test(ch)) {
+          let num = '';
+          while (i < s.length && /[0-9.]/.test(s[i])) num += s[i++];
+          if (num === '.') throw new Error('Syntax ERROR');
+          if ((s[i] === 'E' || s[i] === 'e') && (/[0-9]/.test(s[i + 1] || '') || ((s[i + 1] === '+' || s[i + 1] === '-') && /[0-9]/.test(s[i + 2] || '')))) {
+            num += s[i++];
+            if (s[i] === '+' || s[i] === '-') num += s[i++];
+            while (i < s.length && /[0-9]/.test(s[i])) num += s[i++];
+          }
+          tokens.push({ t: 'num', v: parseFloat(num) });
+          continue;
+        }
+
+        // DMS marker ° ' "
+        if (ch === '°') { tokens.push({ t: 'dms', v: '°' }); i++; continue; }
+        if (ch === "'") { tokens.push({ t: 'dms', v: "'" }); i++; continue; }
+        if (ch === '"') { tokens.push({ t: 'dms', v: '"' }); i++; continue; }
+
+        // Superscript postfix operators
+        if (ch === '²') { tokens.push({ t: 'post', v: 'sq' }); i++; continue; }
+        if (ch === '³') {
+          if (s[i + 1] === '√') { tokens.push({ t: 'fn', v: '³√' }); i += 2; continue; }
+          tokens.push({ t: 'post', v: 'cb' }); i++; continue;
+        }
+        if (s.startsWith('⁻¹', i)) { tokens.push({ t: 'post', v: 'inv' }); i += 2; continue; }
+
+        // Two-char operators
+        const two = s.slice(i, i + 2);
+        if (two === '->') { tokens.push({ t: 'assign' }); i += 2; continue; }
+        if (two === '==' || two === '!=' || two === '<=' || two === '>=') {
+          tokens.push({ t: 'cmp', v: two }); i += 2; continue;
+        }
+        if (two === '10' && s[i + 2] === '^') {
+          // Wait: let normal 10^ parse as power so 2*10^3 works too, except explicit "10^" button works seamlessly via normal power!
+        }
+
+        // Multi-char functions & constants
+        let matched = false;
+        for (const fn of MULTI_FUNCS) {
+          if (fn === '10^' || fn === 'e^') continue; // handled as number/const + ^
+          if (s.startsWith(fn, i)) {
+            // Make sure word functions don't split a longer identifier unexpectedly
+            if (/^[a-zA-Z]+$/.test(fn) && /[a-z]/.test(s[i + fn.length] || '')) continue;
+            if (fn === 'π') tokens.push({ t: 'const', v: Math.PI });
+            else if (fn === 'Ans') tokens.push({ t: 'ans' });
+            else if (fn === 'Ran#') tokens.push({ t: 'rand' });
+            else tokens.push({ t: 'fn', v: fn });
+            i += fn.length;
+            matched = true;
+            break;
+          }
+        }
+        if (matched) continue;
+
+        // nPr / nCr (capital P / C when used as binary operator between expressions)
+        // We handle P/C carefully: if followed by var/num/( and preceded by value -> operator, else variable
+        if (ch === 'e') { tokens.push({ t: 'const', v: Math.E }); i++; continue; }
+
+        // Single-char uppercase variable A–Z (special case: nPr/nCr written as 5P2 or 5C2 -> op? We use explicit 'P'/'C' tokens via nPr/nCr keywords or button)
+        if (/[A-Z]/.test(ch)) {
+          tokens.push({ t: 'var', v: ch });
+          i++;
+          continue;
+        }
+
+        if (ch === 'n' && (s.startsWith('nPr', i) || s.startsWith('nCr', i))) {
+          tokens.push({ t: 'op', v: s.slice(i, i + 3) });
+          i += 3;
+          continue;
+        }
+
+        if ('+-*/^'.includes(ch)) { tokens.push({ t: 'op', v: ch }); i++; continue; }
+        if (ch === '(') { tokens.push({ t: 'lp' }); i++; continue; }
+        if (ch === ')') { tokens.push({ t: 'rp' }); i++; continue; }
+        if (ch === ',') { tokens.push({ t: 'comma' }); i++; continue; }
+        if (ch === '!' || ch === '%') { tokens.push({ t: 'post', v: ch }); i++; continue; }
+        if (ch === '<' || ch === '>' || ch === '=') { tokens.push({ t: 'cmp', v: ch }); i++; continue; }
+
+        throw new Error('Syntax ERROR');
+      }
+
+      // Insert implicit multiplication tokens where appropriate
+      const out = [];
+      const isValEnd = (tok) => tok && (['num', 'var', 'const', 'ans', 'rand', 'rp', 'post', 'dms'].includes(tok.t));
+      const isValStart = (tok) => tok && (['num', 'var', 'const', 'ans', 'rand', 'lp', 'fn'].includes(tok.t));
+
+      for (let k = 0; k < tokens.length; k++) {
+        const cur = tokens[k];
+        const prev = out[out.length - 1];
+        if (prev && isValEnd(prev) && isValStart(cur) && !(prev.t === 'dms' && cur.t === 'num')) {
+          out.push({ t: 'op', v: '*' });
+        }
+        out.push(cur);
+      }
+      return out;
+    }
+
+    function evaluateExpression(exprStr, meta = {}) {
+      if (!exprStr.trim()) throw new Error('Syntax ERROR');
+
+      // Check top-level assignment `expr -> VAR`
+      const tokens = tokenize(exprStr);
+      let pos = 0;
+      const peek = () => tokens[pos];
+      const eat = () => tokens[pos++];
+
+      function parseAssign() {
+        const left = parseCmp();
+        if (peek() && peek().t === 'assign') {
+          eat();
+          const target = eat();
+          if (!target || target.t !== 'var') throw new Error('Syntax ERROR');
+          state.vars[target.v] = cleanFloat(left);
+          return left;
+        }
+        return left;
+      }
+
+      function parseCmp() {
+        let left = parseAdd();
+        while (peek() && peek().t === 'cmp') {
+          const op = eat().v;
+          const right = parseAdd();
+          if (op === '=' || op === '==') left = Math.abs(left - right) < 1e-11 ? 1 : 0;
+          else if (op === '!=') left = Math.abs(left - right) >= 1e-11 ? 1 : 0;
+          else if (op === '<') left = left < right ? 1 : 0;
+          else if (op === '>') left = left > right ? 1 : 0;
+          else if (op === '<=') left = left <= right ? 1 : 0;
+          else if (op === '>=') left = left >= right ? 1 : 0;
+        }
+        return left;
+      }
+
+      function parseAdd() {
+        let left = parseMul();
+        while (peek() && peek().t === 'op' && (peek().v === '+' || peek().v === '-')) {
+          const op = eat().v;
+          const right = parseMul();
+          left = op === '+' ? left + right : left - right;
+        }
+        return left;
+      }
+
+      function parseMul() {
+        let left = parseUnary();
+        while (peek() && peek().t === 'op' && ['*', '/', 'nPr', 'nCr'].includes(peek().v)) {
+          const op = eat().v;
+          const right = parseUnary();
+          if (op === '*') left *= right;
+          else if (op === '/') {
+            if (right === 0) throw new Error('Math ERROR');
+            left /= right;
+          } else if (op === 'nPr') left = nPr(left, right);
+          else if (op === 'nCr') left = nCr(left, right);
+        }
+        return left;
+      }
+
+      function parseUnary() {
+        if (peek() && peek().t === 'op' && peek().v === '-') {
+          eat();
+          return -parseUnary();
+        }
+        if (peek() && peek().t === 'op' && peek().v === '+') {
+          eat();
+          return parseUnary();
+        }
+        return parsePow();
+      }
+
+      function parsePow() {
+        let base = parsePostfix();
+        if (peek() && peek().t === 'op' && peek().v === '^') {
+          eat();
+          const exp = parseUnary();
+          base = Math.pow(base, exp);
+        }
+        return base;
+      }
+
+      function parsePostfix() {
+        let val = parsePrimary();
+        // Check DMS entry like 36°30'15"
+        if (peek() && peek().t === 'dms' && peek().v === '°') {
+          eat();
+          const sign = val < 0 ? -1 : 1;
+          let deg = Math.abs(val);
+          if (peek() && peek().t === 'num') {
+            const mins = eat().v;
+            deg += mins / 60;
+            if (peek() && peek().t === 'dms') eat(); // consume ' or °
+            if (peek() && peek().t === 'num') {
+              const secs = eat().v;
+              deg += secs / 3600;
+              if (peek() && peek().t === 'dms') eat(); // consume "
+            }
+          }
+          val = sign * deg;
+        }
+        while (peek() && peek().t === 'post') {
+          const op = eat().v;
+          if (op === '!') val = factorial(val);
+          else if (op === 'sq') val = val * val;
+          else if (op === 'cb') val = val * val * val;
+          else if (op === 'inv') {
+            if (val === 0) throw new Error('Math ERROR');
+            val = 1 / val;
+          } else if (op === '%') val = val / 100;
+        }
+        return val;
+      }
+
+      function callFunc(name, args) {
+        const a = args[0];
+        if (name === 'Pol') {
+          if (args.length < 2) throw new Error('Syntax ERROR');
+          const x = args[0], y = args[1];
+          const r = cleanFloat(Math.hypot(x, y));
+          const th = cleanFloat(fromRad(Math.atan2(y, x)));
+          state.vars.X = r;
+          state.vars.Y = th;
+          meta.extra = `Y=${th}`;
+          return r;
+        }
+        if (name === 'Rec') {
+          if (args.length < 2) throw new Error('Syntax ERROR');
+          const r = args[0], th = toRad(args[1]);
+          const x = cleanFloat(r * Math.cos(th));
+          const y = cleanFloat(r * Math.sin(th));
+          state.vars.X = x;
+          state.vars.Y = y;
+          meta.extra = `Y=${y}`;
+          return x;
+        }
+        if (args.length !== 1) throw new Error('Syntax ERROR');
+        switch (name) {
+          case 'sin': return Math.sin(toRad(a));
+          case 'cos': return Math.cos(toRad(a));
+          case 'tan': {
+            if (state.angleMode === 'DEG' && Math.abs((a % 180 + 180) % 180 - 90) < 1e-12) throw new Error('Math ERROR');
+            if (state.angleMode === 'GRA' && Math.abs((a % 200 + 200) % 200 - 100) < 1e-12) throw new Error('Math ERROR');
+            return Math.tan(toRad(a));
+          }
+          case 'asin': case 'sin⁻¹':
+            if (a < -1 || a > 1) throw new Error('Math ERROR');
+            return fromRad(Math.asin(a));
+          case 'acos': case 'cos⁻¹':
+            if (a < -1 || a > 1) throw new Error('Math ERROR');
+            return fromRad(Math.acos(a));
+          case 'atan': case 'tan⁻¹': return fromRad(Math.atan(a));
+          case 'sinh': return Math.sinh(a);
+          case 'cosh': return Math.cosh(a);
+          case 'tanh': return Math.tanh(a);
+          case 'asinh': return Math.asinh(a);
+          case 'acosh':
+            if (a < 1) throw new Error('Math ERROR');
+            return Math.acosh(a);
+          case 'atanh':
+            if (a <= -1 || a >= 1) throw new Error('Math ERROR');
+            return Math.atanh(a);
+          case 'log':
+            if (a <= 0) throw new Error('Math ERROR');
+            return Math.log10(a);
+          case 'ln':
+            if (a <= 0) throw new Error('Math ERROR');
+            return Math.log(a);
+          case 'sqrt': case '√':
+            if (a < 0) throw new Error('Math ERROR');
+            return Math.sqrt(a);
+          case 'cbrt': case '³√': return Math.cbrt(a);
+          case 'abs': return Math.abs(a);
+          case 'int': return Math.trunc(a);
+          case 'frac': return a - Math.trunc(a);
+          case 'rnd': return Math.round(a);
+          case 'exp': return Math.exp(a);
+          default: throw new Error('Syntax ERROR');
+        }
+      }
+
+      function parsePrimary() {
+        const tok = peek();
+        if (!tok) throw new Error('Syntax ERROR');
+
+        if (tok.t === 'num') { eat(); return tok.v; }
+        if (tok.t === 'const') { eat(); return tok.v; }
+        if (tok.t === 'ans') { eat(); return state.ans; }
+        if (tok.t === 'rand') { eat(); return cleanFloat(Math.random()); }
+        if (tok.t === 'var') { eat(); return state.vars[tok.v] ?? 0; }
+
+        if (tok.t === 'lp') {
+          eat();
+          const val = parseCmp();
+          if (peek() && peek().t === 'rp') eat(); // auto-close trailing paren like Casio
+          return val;
+        }
+
+        if (tok.t === 'fn') {
+          const fn = eat().v;
+          if (peek() && peek().t === 'lp') {
+            eat();
+            const args = [parseCmp()];
+            while (peek() && peek().t === 'comma') {
+              eat();
+              args.push(parseCmp());
+            }
+            if (peek() && peek().t === 'rp') eat();
+            return callFunc(fn, args);
+          }
+          // Prefix without parens: e.g. sin 30, √9, log 100
+          const arg = parseUnary();
+          return callFunc(fn, [arg]);
+        }
+
+        throw new Error('Syntax ERROR');
+      }
+
+      const result = parseAssign();
+      if (pos < tokens.length) {
+        // Ignore unmatched trailing rp only? No, throw syntax error for honesty
+        throw new Error('Syntax ERROR');
+      }
+      if (!Number.isFinite(result)) throw new Error('Math ERROR');
+      return cleanFloat(result);
+    }
+
+    // =========================================================================
+    // 4. Program Parser & Runner (fx-4500PA style)
+    // =========================================================================
+    function splitTopLevel(line, sep) {
+      const parts = [];
+      let cur = '';
+      let inStr = false;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (c === '"') inStr = !inStr;
+        if (c === sep && !inStr) {
+          parts.push(cur.trim());
+          cur = '';
+        } else {
+          cur += c;
+        }
+      }
+      if (cur.trim()) parts.push(cur.trim());
+      return parts;
+    }
+
+    function compileProgram(code) {
+      const stmts = [];
+      const labels = {};
+      const lines = code.split(/\r?\n/);
+
+      for (const rawLine of lines) {
+        let line = rawLine.trim();
+        if (!line || line.startsWith('#') || line.startsWith('//')) continue;
+        // Strip inline // comment outside quotes
+        let inStr = false;
+        for (let i = 0; i < line.length - 1; i++) {
+          if (line[i] === '"') inStr = !inStr;
+          if (!inStr && line[i] === '/' && line[i + 1] === '/') {
+            line = line.slice(0, i).trim();
+            break;
+          }
+        }
+        const parts = splitTopLevel(line, ':');
+        for (const part of parts) {
+          if (!part) continue;
+          const lblMatch = part.match(/^Lbl\s+([A-Za-z0-9]+)$/i);
+          if (lblMatch) {
+            labels[lblMatch[1]] = stmts.length;
+          }
+          stmts.push(part);
+        }
+      }
+      return { stmts, labels };
+    }
+
+    function startProgram(progId) {
+      const prog = state.programs.find(p => p.id === progId);
+      if (!prog) return;
+      const { stmts, labels } = compileProgram(prog.code);
+      if (!stmts.length) {
+        state.error = 'No Code';
+        renderLCD();
+        return;
+      }
+      state.modeMenu = null;
+      state.shift = state.alpha = state.stoPending = state.rclPending = false;
+      state.error = null;
+      state.dmsView = false;
+      state.runner = {
+        prog,
+        stmts,
+        labels,
+        pc: 0,
+        status: 'running',
+        pendingLabel: '',
+        promptVar: null,
+        promptLabel: '',
+        dispLabel: '',
+        dispVal: '',
+        steps: 0
+      };
+      addHistory(`[RUN] ${prog.name}`, prog.desc || 'เริ่มทำงาน', null, true);
+      advanceRunner();
+    }
+
+    function stopProgram(msg = 'Break') {
+      if (!state.runner) return;
+      const name = state.runner.prog.name;
+      state.runner = null;
+      state.expr = '';
+      state.cursor = 0;
+      state.subText = `${name}: ${msg}`;
+      document.getElementById('run-prompt-bar').classList.add('hidden');
+      renderLCD();
+    }
+
+    function execSingleStmt(stmt, r) {
+      // Label / Stop / Goto
+      if (/^Lbl\s+/i.test(stmt)) return 'next';
+      if (/^Stop$/i.test(stmt)) return 'stop';
+      const gotoMatch = stmt.match(/^Goto\s+([A-Za-z0-9]+)$/i);
+      if (gotoMatch) {
+        const target = r.labels[gotoMatch[1]];
+        if (target === undefined) throw new Error('Go ERROR');
+        r.pc = target;
+        return 'jump';
+      }
+
+      // Conditional: cond => body
+      const arrowIdx = stmt.indexOf('=>');
+      if (arrowIdx !== -1) {
+        const condStr = stmt.slice(0, arrowIdx).trim();
+        const body = stmt.slice(arrowIdx + 2).trim();
+        const condVal = evaluateExpression(condStr);
+        if (condVal !== 0) {
+          return execSingleStmt(body, r);
+        }
+        return 'next';
+      }
+
+      // Prompt: "label"?->A  or  ?->A  or  A?
+      const promptMatch = stmt.match(/^(?:"([^"]*)"\s*)?\?\s*(?:→|->)\s*([A-Z])$/);
+      if (promptMatch) {
+        r.status = 'prompt';
+        r.promptLabel = promptMatch[1] || promptMatch[2];
+        r.promptVar = promptMatch[2];
+        state.expr = '';
+        state.cursor = 0;
+        return 'pause';
+      }
+      const shortPrompt = stmt.match(/^([A-Z])\?$/);
+      if (shortPrompt) {
+        r.status = 'prompt';
+        r.promptLabel = shortPrompt[1];
+        r.promptVar = shortPrompt[1];
+        state.expr = '';
+        state.cursor = 0;
+        return 'pause';
+      }
+
+      // Pure string label (kept for next Disp)
+      const strOnly = stmt.match(/^"([^"]*)"$/);
+      if (strOnly) {
+        r.pendingLabel = strOnly[1];
+        return 'next';
+      }
+
+      // Display statement: "label" ▲ expr  OR  expr▲  OR  Disp expr
+      let dispExpr = null;
+      let dispLabel = '';
+      if (/^Disp\s+/i.test(stmt)) {
+        dispExpr = stmt.replace(/^Disp\s+/i, '').trim();
+        dispLabel = r.pendingLabel || 'Ans=';
+      } else if (stmt.endsWith('▲') || stmt.endsWith('◢')) {
+        dispExpr = stmt.slice(0, -1).trim();
+        dispLabel = r.pendingLabel || '';
+      } else {
+        const lblDisp = stmt.match(/^"([^"]*)"\s*(?:▲|◢)\s*(.+)$/);
+        if (lblDisp) {
+          dispLabel = lblDisp[1];
+          dispExpr = lblDisp[2].trim();
+        }
+      }
+      if (dispExpr !== null) {
+        const meta = {};
+        const val = evaluateExpression(dispExpr, meta);
+        state.ans = val;
+        state.lastResult = val;
+        const fmt = formatResult(val);
+        r.status = 'disp';
+        r.dispLabel = dispLabel || dispExpr;
+        r.dispVal = fmt.main + (fmt.exp || '');
+        r.pendingLabel = '';
+        state.lastDisplay = fmt.main;
+        state.lastExp = fmt.exp;
+        state.subText = meta.extra || 'กด EXE เพื่อต่อ';
+        addHistory(`${r.prog.name} · ${r.dispLabel}`, r.dispVal, dispExpr, true);
+        renderVars();
+        return 'pause';
+      }
+
+      // Assignment `A = expr` (where LHS is single uppercase var and NOT `==`)
+      const eqAssign = stmt.match(/^([A-Z])\s*=\s*([^=].*)$/);
+      if (eqAssign) {
+        const v = eqAssign[1];
+        const val = evaluateExpression(eqAssign[2]);
+        state.vars[v] = val;
+        state.ans = val;
+        renderVars();
+        return 'next';
+      }
+
+      // Normal expression (may contain ->VAR)
+      const meta = {};
+      const val = evaluateExpression(stmt, meta);
+      state.ans = val;
+      state.lastResult = val;
+      const fmt = formatResult(val);
+      state.lastDisplay = fmt.main;
+      state.lastExp = fmt.exp;
+      if (meta.extra) state.subText = meta.extra;
+      renderVars();
+      return 'next';
+    }
+
+    function advanceRunner() {
+      const r = state.runner;
+      if (!r) return;
+      const bar = document.getElementById('run-prompt-bar');
+      const barLbl = document.getElementById('run-prompt-label');
+
+      try {
+        while (r.pc < r.stmts.length) {
+          r.steps++;
+          if (r.steps > 2000) throw new Error('Loop ERROR');
+          const stmt = r.stmts[r.pc];
+          const res = execSingleStmt(stmt, r);
+          if (res === 'next') {
+            r.pc++;
+          } else if (res === 'jump') {
+            continue;
+          } else if (res === 'pause') {
+            bar.classList.remove('hidden');
+            barLbl.textContent = r.status === 'prompt'
+              ? `${r.prog.name}: ป้อนค่า ${r.promptLabel} (${r.promptVar}) แล้วกด EXE`
+              : `${r.prog.name}: กด EXE เพื่อดูผลถัดไป`;
+            renderLCD();
+            return;
+          } else if (res === 'stop') {
+            break;
+          }
+        }
+        // Completed!
+        const name = r.prog.name;
+        state.runner = null;
+        bar.classList.add('hidden');
+        state.expr = '';
+        state.cursor = 0;
+        state.subText = `${name}: เสร็จสิ้น`;
+        renderLCD();
+      } catch (err) {
+        state.error = err.message || 'Syntax ERROR';
+        state.runner = null;
+        bar.classList.add('hidden');
+        renderLCD();
+      }
+    }
+
+    // =========================================================================
+    // 5. Expression Editing & Execution
+    // =========================================================================
+    function insertText(str) {
+      if (state.error) { state.error = null; state.expr = ''; state.cursor = 0; }
+      if (state.justEvaluated && !state.runner) {
+        if (['+', '-', '×', '÷', '^', '²', '³', '⁻¹', '!', '%', '→'].includes(str)) {
+          state.expr = 'Ans';
+          state.cursor = 3;
+        } else {
+          state.expr = '';
+          state.cursor = 0;
+        }
+        state.justEvaluated = false;
+      }
+      state.dmsView = false;
+      if (state.insMode && state.cursor < state.expr.length) {
+        state.expr = state.expr.slice(0, state.cursor) + str + state.expr.slice(state.cursor);
+      } else {
+        state.expr = state.expr.slice(0, state.cursor) + str + state.expr.slice(state.cursor);
+      }
+      state.cursor += str.length;
+    }
+
+    function backspace() {
+      if (state.error) { state.error = null; renderLCD(); return; }
+      if (state.cursor <= 0) return;
+      const before = state.expr.slice(0, state.cursor);
+      // Delete multi-char function tokens as a unit for crisp feel
+      const multiEnds = ['sin⁻¹(', 'cos⁻¹(', 'tan⁻¹(', 'asinh(', 'acosh(', 'atanh(', 'sinh(', 'cosh(', 'tanh(', 'sin(', 'cos(', 'tan(', 'log(', 'ln(', 'Pol(', 'Rec(', 'Ans', 'Ran#', 'nPr', 'nCr', '³√', '⁻¹', '10^', 'e^'];
+      let delLen = 1;
+      for (const m of multiEnds) {
+        if (before.endsWith(m)) { delLen = m.length; break; }
+      }
+      state.expr = state.expr.slice(0, state.cursor - delLen) + state.expr.slice(state.cursor);
+      state.cursor -= delLen;
+    }
+
+    function clearAll() {
+      beep(620, 0.03);
+      if (state.runner) {
+        stopProgram('Break');
+        return;
+      }
+      state.expr = '';
+      state.cursor = 0;
+      state.error = null;
+      state.shift = state.alpha = state.hyp = state.stoPending = state.rclPending = false;
+      state.modeMenu = null;
+      state.dmsView = false;
+      state.subText = '';
+      state.lastDisplay = '0';
+      state.lastExp = '';
+      state.justEvaluated = false;
+      renderLCD();
+    }
+
+    function evaluateNow() {
+      beep(980, 0.035);
+      // If mode menu open, ignore
+      if (state.modeMenu) return;
+
+      // Program runner handling
+      if (state.runner) {
+        const r = state.runner;
+        if (r.status === 'prompt') {
+          try {
+            const raw = state.expr.trim();
+            const val = raw === '' ? (state.vars[r.promptVar] ?? 0) : evaluateExpression(raw);
+            state.vars[r.promptVar] = val;
+            addHistory(`${r.prog.name} · ${r.promptLabel} =`, String(val), null, true);
+            renderVars();
+            r.pc++;
+            state.expr = '';
+            state.cursor = 0;
+            r.status = 'running';
+            advanceRunner();
+          } catch (err) {
+            state.error = err.message || 'Syntax ERROR';
+            renderLCD();
+          }
+          return;
+        }
+        if (r.status === 'disp') {
+          r.pc++;
+          r.status = 'running';
+          advanceRunner();
+          return;
+        }
+      }
+
+      // SD Mode: typing a number + EXE adds data point
+      if (state.calcMode === 'SD' && state.expr.trim()) {
+        try {
+          const val = evaluateExpression(state.expr);
+          state.sdData.push(val);
+          state.lastResult = val;
+          state.lastDisplay = `n=${state.sdData.length}`;
+          state.lastExp = '';
+          state.subText = `เพิ่ม ${val}`;
+          state.expr = '';
+          state.cursor = 0;
+          state.justEvaluated = true;
+          renderVars();
+          renderLCD();
+          return;
+        } catch (err) {
+          state.error = err.message || 'Syntax ERROR';
+          renderLCD();
+          return;
+        }
+      }
+
+      // Normal COMP evaluation
+      if (!state.expr.trim()) return;
+      try {
+        const meta = {};
+        const exprCopy = state.expr;
+        const val = evaluateExpression(exprCopy, meta);
+        state.ans = val;
+        state.lastResult = val;
+        const fmt = formatResult(val);
+        state.lastDisplay = fmt.main;
+        state.lastExp = fmt.exp;
+        state.subText = meta.extra || '';
+        state.error = null;
+        state.dmsView = false;
+        state.justEvaluated = true;
+        addHistory(exprCopy, fmt.main + (fmt.exp || ''), exprCopy, false);
+        renderVars();
+        renderLCD();
+      } catch (err) {
+        state.error = err.message || 'Syntax ERROR';
+        renderLCD();
+      }
+    }
+
+    // =========================================================================
+    // 6. Keypad Definition (Authentic fx-4500PA Layout)
+    // =========================================================================
+    const FUNC_KEYS = [
+      // Row 1: SHIFT, ALPHA, MODE, arrows
+      { id: 'shift', label: 'SHIFT', cls: 'k-shift', action: toggleShift },
+      { id: 'alpha', label: 'ALPHA', cls: 'k-alpha', action: toggleAlpha },
+      { id: 'mode', label: 'MODE', cls: 'k-func', sLeg: 'CLR', action: () => pressMode() },
+      { id: 'left', label: '◀', cls: 'k-func k-arrow', sLeg: 'INS', action: () => moveCursor(-1) },
+      { id: 'right', label: '▶', cls: 'k-func k-arrow', action: () => moveCursor(1) },
+      { id: 'up', label: '▲', cls: 'k-func k-arrow', sLeg: '▼', action: () => replayHistory(state.shift ? 1 : -1) },
+
+      // Row 2: Program & Memory controls
+      { id: 'file', label: 'FILE', cls: 'k-prog', sLeg: 'NEW', action: () => { switchPanelTab('programs'); } },
+      { id: 'run', label: 'RUN', cls: 'k-prog', action: () => startProgram(state.selectedProgId) },
+      { id: 'wrt', label: 'WRT', cls: 'k-prog', action: () => { switchPanelTab('programs'); document.getElementById('prog-code').focus(); } },
+      { id: 'sto', label: 'STO', cls: 'k-func', sLeg: 'FIX', action: () => pressSto() },
+      { id: 'rcl', label: 'RCL', cls: 'k-func', sLeg: 'SCI', action: () => pressRcl() },
+      { id: 'eng', label: 'ENG', cls: 'k-func', sLeg: 'NORM', action: () => pressEng() },
+
+      // Row 3: Pol, powers, roots, log
+      { id: 'pol', label: 'Pol(', cls: 'k-func', sLeg: 'Rec(', aLeg: 'A', varChar: 'A', action: () => insertText(state.shift ? 'Rec(' : 'Pol(') },
+      { id: 'inv', label: 'x⁻¹', cls: 'k-func', sLeg: 'x!', aLeg: 'B', varChar: 'B', action: () => insertText(state.shift ? '!' : '⁻¹') },
+      { id: 'sq', label: 'x²', cls: 'k-func', sLeg: 'x³', aLeg: 'C', varChar: 'C', action: () => insertText(state.shift ? '³' : '²') },
+      { id: 'pow', label: '^', cls: 'k-func', sLeg: 'nPr', aLeg: 'D', varChar: 'D', action: () => insertText(state.shift ? 'nPr' : '^') },
+      { id: 'sqrt', label: '√', cls: 'k-func', sLeg: '³√', aLeg: 'E', varChar: 'E', action: () => insertText(state.shift ? '³√(' : '√(') },
+      { id: 'log', label: 'log', cls: 'k-func', sLeg: '10ˣ', aLeg: 'F', varChar: 'F', action: () => insertText(state.shift ? '10^' : 'log(') },
+
+      // Row 4: ln, trig, hyp, DMS
+      { id: 'ln', label: 'ln', cls: 'k-func', sLeg: 'eˣ', aLeg: 'X', varChar: 'X', action: () => insertText(state.shift ? 'e^' : 'ln(') },
+      { id: 'sin', label: 'sin', cls: 'k-func', sLeg: 'sin⁻¹', aLeg: 'Y', varChar: 'Y', action: () => pressTrig('sin') },
+      { id: 'cos', label: 'cos', cls: 'k-func', sLeg: 'cos⁻¹', aLeg: 'M', varChar: 'M', action: () => pressTrig('cos') },
+      { id: 'tan', label: 'tan', cls: 'k-func', sLeg: 'tan⁻¹', aLeg: 'R', varChar: 'R', action: () => pressTrig('tan') },
+      { id: 'hyp', label: 'hyp', cls: 'k-func', sLeg: 'abs', aLeg: 'S', varChar: 'S', action: () => pressHyp() },
+      { id: 'dms', label: '°\'"', cls: 'k-func', sLeg: '←DMS', aLeg: 'Z', varChar: 'Z', action: () => pressDMS() },
+
+      // Row 5: parens, comma, M+, Ans, %
+      { id: 'lp', label: '(', cls: 'k-func', sLeg: 'nCr', aLeg: 'N', varChar: 'N', action: () => insertText(state.shift ? 'nCr' : '(') },
+      { id: 'rp', label: ')', cls: 'k-func', sLeg: 'Ran#', aLeg: 'L', varChar: 'L', action: () => insertText(state.shift ? 'Ran#' : ')') },
+      { id: 'comma', label: ',', cls: 'k-func', sLeg: '→', aLeg: 'P', varChar: 'P', action: () => insertText(state.shift ? '→' : ',') },
+      { id: 'mplus', label: 'M+', cls: 'k-func', sLeg: 'M-', aLeg: 'DT', action: () => pressMPlus() },
+      { id: 'ans', label: 'Ans', cls: 'k-func', sLeg: '%', aLeg: 'V', varChar: 'V', action: () => insertText(state.shift ? '%' : 'Ans') },
+      { id: 'pi', label: 'π', cls: 'k-func', sLeg: 'e', aLeg: 'T', varChar: 'T', action: () => insertText(state.shift ? 'e' : 'π') }
+    ];
+
+    const NUM_KEYS = [
+      { id: '7', label: '7', cls: 'k-num', sLeg: 'n', action: () => state.shift ? showSDStat('n') : handleDigit('7') },
+      { id: '8', label: '8', cls: 'k-num', sLeg: 'x̄', action: () => state.shift ? showSDStat('mean') : handleDigit('8') },
+      { id: '9', label: '9', cls: 'k-num', sLeg: 'σn', action: () => state.shift ? showSDStat('pop') : handleDigit('9') },
+      { id: 'del', label: 'DEL', cls: 'k-clear', sLeg: 'INS', action: () => state.shift ? toggleIns() : backspace() },
+      { id: 'ac', label: 'AC', cls: 'k-clear', sLeg: 'OFF', action: clearAll },
+
+      { id: '4', label: '4', cls: 'k-num', sLeg: 'σn-1', action: () => state.shift ? showSDStat('samp') : handleDigit('4') },
+      { id: '5', label: '5', cls: 'k-num', sLeg: 'Σx', action: () => state.shift ? showSDStat('sum') : handleDigit('5') },
+      { id: '6', label: '6', cls: 'k-num', sLeg: 'Σx²', action: () => state.shift ? showSDStat('sum2') : handleDigit('6') },
+      { id: 'mul', label: '×', cls: 'k-op', action: () => insertText('×') },
+      { id: 'div', label: '÷', cls: 'k-op', action: () => insertText('÷') },
+
+      { id: '1', label: '1', cls: 'k-num', sLeg: 'DEG', action: () => state.shift ? setAngle('DEG') : handleDigit('1') },
+      { id: '2', label: '2', cls: 'k-num', sLeg: 'RAD', action: () => state.shift ? setAngle('RAD') : handleDigit('2') },
+      { id: '3', label: '3', cls: 'k-num', sLeg: 'GRA', action: () => state.shift ? setAngle('GRA') : handleDigit('3') },
+      { id: 'add', label: '+', cls: 'k-op', action: () => insertText('+') },
+      { id: 'sub', label: '-', cls: 'k-op', action: () => insertText('-') },
+
+      { id: '0', label: '0', cls: 'k-num', sLeg: 'int', action: () => state.shift ? insertText('int(') : handleDigit('0') },
+      { id: 'dot', label: '.', cls: 'k-num', sLeg: 'frac', action: () => state.shift ? insertText('frac(') : handleDigit('.') },
+      { id: 'exp', label: 'EXP', cls: 'k-num text-xs font-bold', sLeg: '×10ˣ', action: () => insertText('E') },
+      { id: 'neg', label: '(-)', cls: 'k-num text-sm', action: () => insertText('-') },
+      { id: 'exe', label: 'EXE', cls: 'k-exe', action: evaluateNow }
+    ];
+
+    function buildKeypad(containerId, keys) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      keys.forEach(k => {
+        const cell = document.createElement('div');
+        cell.className = 'key-cell';
+
+        const legs = document.createElement('div');
+        legs.className = 'key-legends';
+        if (k.sLeg || k.aLeg) {
+          legs.innerHTML = `<span class="leg-s">${k.sLeg || ''}</span><span class="leg-a">${k.aLeg || ''}</span>`;
+        }
+        cell.appendChild(legs);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'key-' + k.id;
+        btn.className = 'calc-key ' + k.cls;
+        btn.textContent = k.label;
+        btn.addEventListener('click', () => onKeyPress(k));
+        cell.appendChild(btn);
+        container.appendChild(cell);
+      });
+    }
+
+    // =========================================================================
+    // 7. Key Handlers
+    // =========================================================================
+    function onKeyPress(k) {
+      beep(k.id === 'exe' ? 980 : 760, 0.02);
+
+      // Keep SHIFT/ALPHA modifiers cleanly managed
+      if (k.id === 'shift' || k.id === 'alpha') {
+        k.action();
+        renderLCD();
+        return;
+      }
+
+      // If STO or RCL pending and user hits a key mapped to a variable
+      if ((state.stoPending || state.rclPending) && k.varChar) {
+        handleVarAction(k.varChar);
+        renderLCD();
+        return;
+      }
+
+      // If ALPHA active and key maps to a variable
+      if (state.alpha && k.varChar) {
+        insertText(k.varChar);
+        state.alpha = false;
+        renderLCD();
+        return;
+      }
+
+      k.action();
+
+      // Clear one-shot modifiers after action
+      if (k.id !== 'hyp') state.hyp = false;
+      state.shift = false;
+      state.alpha = false;
+      renderLCD();
+    }
+
+    function toggleShift() { state.shift = !state.shift; if (state.shift) state.alpha = false; }
+    function toggleAlpha() { state.alpha = !state.alpha; if (state.alpha) state.shift = false; }
+    function toggleIns() { state.insMode = !state.insMode; state.subText = state.insMode ? 'INS' : ''; }
+
+    function moveCursor(dir) {
+      if (state.shift && dir === -1) { toggleIns(); return; }
+      state.cursor = Math.max(0, Math.min(state.expr.length, state.cursor + dir));
+    }
+
+    function replayHistory(dir) {
+      if (!state.history.length) return;
+      const calcHist = state.history.filter(h => h.expr);
+      if (!calcHist.length) return;
+      if (state.histIdx === -1) state.histIdx = dir < 0 ? 0 : calcHist.length - 1;
+      else state.histIdx = Math.max(0, Math.min(calcHist.length - 1, state.histIdx + (dir < 0 ? 1 : -1)));
+      const item = calcHist[state.histIdx];
+      if (item) {
+        state.expr = item.expr;
+        state.cursor = state.expr.length;
+        state.justEvaluated = false;
+        state.error = null;
+      }
+    }
+
+    function pressMode() {
+      if (state.modeMenu) state.modeMenu = null;
+      else state.modeMenu = 'main';
+    }
+
+    function pressSto() {
+      if (state.shift) {
+        state.modeMenu = 'fix';
+        return;
+      }
+      state.stoPending = !state.stoPending;
+      state.rclPending = false;
+    }
+
+    function pressRcl() {
+      if (state.shift) {
+        state.modeMenu = 'sci';
+        return;
+      }
+      state.rclPending = !state.rclPending;
+      state.stoPending = false;
+    }
+
+    function pressEng() {
+      if (state.shift) {
+        state.fmtMode = 'NORM';
+      } else {
+        state.fmtMode = state.fmtMode === 'ENG' ? 'NORM' : 'ENG';
+      }
+      const fmt = formatResult(state.lastResult);
+      state.lastDisplay = fmt.main;
+      state.lastExp = fmt.exp;
+      state.subText = state.fmtMode === 'NORM' ? 'NORM' : state.fmtMode;
+    }
+
+    function setAngle(m) {
+      state.angleMode = m;
+      state.subText = `โหมดมุม: ${m}`;
+    }
+
+    function handleDigit(d) {
+      if (state.modeMenu === 'main') {
+        if (d === '1') { state.calcMode = 'COMP'; state.subText = 'COMP'; }
+        else if (d === '2') { state.calcMode = 'SD'; state.subText = 'SD Mode'; }
+        else if (d === '4') state.angleMode = 'DEG';
+        else if (d === '5') state.angleMode = 'RAD';
+        else if (d === '6') state.angleMode = 'GRA';
+        else if (d === '7') { state.modeMenu = 'fix'; return; }
+        else if (d === '8') { state.modeMenu = 'sci'; return; }
+        else if (d === '9') { state.fmtMode = 'NORM'; }
+        state.modeMenu = null;
+        const fmt = formatResult(state.lastResult);
+        state.lastDisplay = fmt.main;
+        state.lastExp = fmt.exp;
+        return;
+      }
+      if (state.modeMenu === 'fix' && /[0-9]/.test(d)) {
+        state.fmtMode = 'FIX';
+        state.fmtDigits = Number(d);
+        state.modeMenu = null;
+        const fmt = formatResult(state.lastResult);
+        state.lastDisplay = fmt.main;
+        state.lastExp = fmt.exp;
+        state.subText = `FIX ${d}`;
+        return;
+      }
+      if (state.modeMenu === 'sci' && /[0-9]/.test(d)) {
+        state.fmtMode = 'SCI';
+        state.fmtDigits = Number(d);
+        state.modeMenu = null;
+        const fmt = formatResult(state.lastResult);
+        state.lastDisplay = fmt.main;
+        state.lastExp = fmt.exp;
+        state.subText = `SCI ${d}`;
+        return;
+      }
+      insertText(d);
+    }
+
+    function handleVarAction(letter) {
+      if (state.stoPending) {
+        let val = state.lastResult;
+        if (state.expr.trim() && !state.justEvaluated) {
+          try { val = evaluateExpression(state.expr); } catch (e) { state.error = e.message; state.stoPending = false; return; }
+        }
+        state.vars[letter] = cleanFloat(val);
+        state.lastResult = state.vars[letter];
+        const fmt = formatResult(val);
+        state.lastDisplay = fmt.main;
+        state.lastExp = fmt.exp;
+        state.subText = `STO → ${letter}`;
+        state.stoPending = false;
+        state.justEvaluated = true;
+        renderVars();
+      } else if (state.rclPending) {
+        const val = state.vars[letter] ?? 0;
+        if (state.expr.trim() === '' || state.justEvaluated) {
+          state.lastResult = val;
+          const fmt = formatResult(val);
+          state.lastDisplay = fmt.main;
+          state.lastExp = fmt.exp;
+          state.subText = `RCL ${letter}`;
+          state.expr = letter;
+          state.cursor = 1;
+          state.justEvaluated = true;
+        } else {
+          insertText(letter);
+        }
+        state.rclPending = false;
+      }
+    }
+
+    function pressTrig(base) {
+      if (state.hyp) {
+        insertText(state.shift ? `a${base}h(` : `${base}h(`);
+      } else {
+        insertText(state.shift ? `${base}⁻¹(` : `${base}(`);
+      }
+    }
+
+    function pressHyp() {
+      if (state.shift) insertText('abs(');
+      else state.hyp = !state.hyp;
+    }
+
+    function pressDMS() {
+      if (state.shift || (!state.expr.trim() || state.justEvaluated)) {
+        state.dmsView = !state.dmsView;
+        return;
+      }
+      // Insert ° if not yet present, then ' then "
+      const countDeg = (state.expr.match(/°/g) || []).length;
+      const countMin = (state.expr.match(/'/g) || []).length;
+      if (countDeg === countMin) insertText('°');
+      else insertText("'");
+    }
+
+    function pressMPlus() {
+      if (state.alpha && state.calcMode === 'SD') {
+        evaluateNow();
+        return;
+      }
+      try {
+        const val = state.expr.trim() && !state.justEvaluated ? evaluateExpression(state.expr) : state.lastResult;
+        state.mem = cleanFloat(state.mem + (state.shift ? -val : val));
+        state.vars.M = state.mem;
+        state.subText = state.shift ? `M- (${state.mem})` : `M+ (${state.mem})`;
+        state.justEvaluated = true;
+        renderVars();
+      } catch (e) {
+        state.error = e.message;
+      }
+    }
+
+    function computeSD() {
+      const n = state.sdData.length;
+      const sum = state.sdData.reduce((a, b) => a + b, 0);
+      const sum2 = state.sdData.reduce((a, b) => a + b * b, 0);
+      const mean = n ? sum / n : 0;
+      const pop = n ? Math.sqrt(Math.max(0, sum2 / n - mean * mean)) : 0;
+      const samp = n > 1 ? Math.sqrt(Math.max(0, (sum2 - n * mean * mean) / (n - 1))) : 0;
+      return { n, sum: cleanFloat(sum), sum2: cleanFloat(sum2), mean: cleanFloat(mean), pop: cleanFloat(pop), samp: cleanFloat(samp) };
+    }
+
+    function showSDStat(which) {
+      const s = computeSD();
+      const map = { n: ['n', s.n], mean: ['x̄', s.mean], pop: ['σn', s.pop], samp: ['σn-1', s.samp], sum: ['Σx', s.sum], sum2: ['Σx²', s.sum2] };
+      const [lbl, val] = map[which];
+      state.lastResult = val;
+      const fmt = formatResult(val);
+      state.lastDisplay = fmt.main;
+      state.lastExp = fmt.exp;
+      state.subText = `SD ${lbl}`;
+    }
+
+    // =========================================================================
+    // 8. LCD Rendering
+    // =========================================================================
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderLCD() {
+      // Indicators
+      document.getElementById('ind-s').classList.toggle('on', state.shift);
+      document.getElementById('ind-a').classList.toggle('on', state.alpha);
+      document.getElementById('ind-sto').classList.toggle('on', state.stoPending);
+      document.getElementById('ind-rcl').classList.toggle('on', state.rclPending);
+      document.getElementById('ind-hyp').classList.toggle('on', state.hyp);
+      document.getElementById('ind-m').classList.toggle('on', state.mem !== 0);
+      document.getElementById('ind-sd').classList.toggle('on', state.calcMode === 'SD');
+      document.getElementById('ind-wrt').classList.toggle('on', document.getElementById('ptab-programs').classList.contains('active'));
+      document.getElementById('ind-run').classList.toggle('on', Boolean(state.runner));
+      const fmtEl = document.getElementById('ind-fmt');
+      fmtEl.textContent = state.fmtMode === 'NORM' ? 'FIX' : state.fmtMode;
+      fmtEl.classList.toggle('on', state.fmtMode !== 'NORM');
+      document.getElementById('ind-ang').textContent = state.angleMode;
+
+      // Active glow on SHIFT/ALPHA buttons
+      const sb = document.getElementById('key-shift');
+      const ab = document.getElementById('key-alpha');
+      if (sb) sb.classList.toggle('active', state.shift);
+      if (ab) ab.classList.toggle('active', state.alpha);
+
+      const topEl = document.getElementById('lcd-top');
+      const mainEl = document.getElementById('lcd-main');
+      const expEl = document.getElementById('lcd-exp');
+      const subEl = document.getElementById('lcd-sub');
+
+      // Mode menu overlay
+      if (state.modeMenu === 'main') {
+        topEl.textContent = '1:COMP 2:SD  4:DEG 5:RAD';
+        mainEl.textContent = '6:GRA 7:FIX 8:SCI 9:NRM';
+        mainEl.style.fontSize = '15px';
+        expEl.textContent = '';
+        subEl.textContent = '';
+        return;
+      }
+      if (state.modeMenu === 'fix' || state.modeMenu === 'sci') {
+        topEl.textContent = state.modeMenu === 'fix' ? 'FIX 0 ~ 9 ?' : 'SCI 0 ~ 9 ?';
+        mainEl.textContent = 'กดเลข 0-9';
+        mainEl.style.fontSize = '20px';
+        expEl.textContent = '';
+        subEl.textContent = '';
+        return;
+      }
+
+      mainEl.style.fontSize = '';
+
+      // Error view
+      if (state.error) {
+        topEl.textContent = escapeHtml(state.expr || '');
+        mainEl.textContent = state.error;
+        mainEl.style.fontSize = '22px';
+        expEl.textContent = '';
+        subEl.textContent = 'กด AC/DEL';
+        return;
+      }
+
+      // Program runner views
+      if (state.runner && state.runner.status === 'prompt') {
+        const before = escapeHtml(state.expr.slice(0, state.cursor));
+        const after = escapeHtml(state.expr.slice(state.cursor));
+        topEl.innerHTML = `${escapeHtml(state.runner.promptLabel)}? ${before}<span class="lcd-cursor"></span>${after}`;
+        mainEl.textContent = state.expr || String(state.vars[state.runner.promptVar] ?? 0);
+        expEl.textContent = '';
+        subEl.textContent = `${state.runner.promptVar}=`;
+        return;
+      }
+
+      if (state.runner && state.runner.status === 'disp') {
+        topEl.textContent = state.runner.dispLabel;
+        mainEl.textContent = state.runner.dispVal;
+        if (state.runner.dispVal.length > 13) mainEl.style.fontSize = '20px';
+        expEl.textContent = '';
+        subEl.textContent = 'DISP (EXE▶)';
+        return;
+      }
+
+      // Standard COMP / SD view
+      const before = escapeHtml(state.expr.slice(0, state.cursor));
+      const after = escapeHtml(state.expr.slice(state.cursor));
+      const curClass = state.insMode ? 'lcd-cursor ins' : 'lcd-cursor';
+      topEl.innerHTML = `${before}<span class="${curClass}"></span>${after}`;
+      // Auto-scroll expression line right when near cursor
+      topEl.scrollLeft = topEl.scrollWidth;
+
+      if (state.dmsView) {
+        mainEl.textContent = toDMS(state.lastResult);
+        mainEl.style.fontSize = '20px';
+        expEl.textContent = '';
+        subEl.textContent = 'DMS';
+      } else {
+        const disp = state.lastDisplay || '0';
+        mainEl.textContent = disp;
+        if (disp.length > 13) mainEl.style.fontSize = '20px';
+        expEl.textContent = state.lastExp || '';
+        subEl.textContent = state.subText || '';
+      }
+    }
+
+    // =========================================================================
+    // 9. Side Companion Panel (Programs, History, Variables, Guide)
+    // =========================================================================
+    function switchPanelTab(tabName) {
+      document.querySelectorAll('.ptab-btn').forEach(btn => {
+        const active = btn.dataset.ptab === tabName;
+        btn.classList.toggle('border-[var(--primary)]', active);
+        btn.classList.toggle('text-[var(--foreground)]', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-[var(--muted-foreground)]', !active);
+      });
+      document.querySelectorAll('.panel-tab').forEach(p => {
+        p.classList.toggle('active', p.id === 'ptab-' + tabName);
+      });
+      renderLCD();
+    }
+    document.querySelectorAll('.ptab-btn').forEach(btn => btn.addEventListener('click', () => switchPanelTab(btn.dataset.ptab)));
+
+    // Programs CRUD
+    function savePrograms() {
+      try { localStorage.setItem(STORAGE_PROGS_KEY, JSON.stringify(state.programs)); } catch { /* ignore */ }
+    }
+
+    function renderPrograms() {
+      const list = document.getElementById('prog-list');
+      list.innerHTML = state.programs.map(p => {
+        const active = p.id === state.selectedProgId;
+        const steps = p.code.split('\n').filter(l => l.trim() && !l.trim().startsWith('#')).length;
+        return `
+          <button type="button" data-pid="${p.id}" class="text-left rounded-lg border p-2.5 transition-colors cursor-pointer ${active ? 'border-[var(--primary)] bg-[var(--secondary)]' : 'border-[var(--border)] hover:bg-[var(--secondary)]'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold font-mono">${escapeHtml(p.name)}</span>
+              <span class="text-[11px] text-[var(--muted-foreground)]">${steps} บรรทัด</span>
+            </div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-0.5">${escapeHtml(p.desc || 'โปรแกรมผู้ใช้')}</div>
+          </button>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-pid]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedProgId = btn.dataset.pid;
+          renderPrograms();
+        });
+      });
+
+      const cur = state.programs.find(p => p.id === state.selectedProgId) || state.programs[0];
+      if (cur) {
+        document.getElementById('prog-name').value = cur.name;
+        document.getElementById('prog-desc').value = cur.desc || '';
+        document.getElementById('prog-code').value = cur.code;
+        document.getElementById('prog-steps-info').textContent = `${cur.code.length} bytes / 1103 steps`;
+      }
+    }
+
+    document.getElementById('btn-new-prog').addEventListener('click', () => {
+      const id = 'p_' + Date.now();
+      const idx = state.programs.length + 1;
+      state.programs.push({
+        id,
+        name: `PROG-${idx}`,
+        desc: 'โปรแกรมใหม่',
+        code: `"X"?→X\n"Y"?→Y\nX+Y→Z\n"Sum=": Z▲`
+      });
+      state.selectedProgId = id;
+      savePrograms();
+      renderPrograms();
+      document.getElementById('prog-name').focus();
+    });
+
+    document.getElementById('btn-save-prog').addEventListener('click', () => {
+      const cur = state.programs.find(p => p.id === state.selectedProgId);
+      if (!cur) return;
+      cur.name = document.getElementById('prog-name').value.trim() || cur.name;
+      cur.desc = document.getElementById('prog-desc').value.trim();
+      cur.code = document.getElementById('prog-code').value;
+      savePrograms();
+      renderPrograms();
+      const msg = document.getElementById('prog-status-msg');
+      msg.textContent = 'บันทึกแล้ว ✓';
+      setTimeout(() => { msg.textContent = ''; }, 1500);
+    });
+
+    document.getElementById('btn-run-selected').addEventListener('click', () => {
+      // Auto-save edits before running
+      const cur = state.programs.find(p => p.id === state.selectedProgId);
+      if (cur) {
+        cur.name = document.getElementById('prog-name').value.trim() || cur.name;
+        cur.desc = document.getElementById('prog-desc').value.trim();
+        cur.code = document.getElementById('prog-code').value;
+        savePrograms();
+        renderPrograms();
+      }
+      startProgram(state.selectedProgId);
+    });
+
+    document.getElementById('btn-del-prog').addEventListener('click', () => {
+      if (state.programs.length <= 1) return;
+      state.programs = state.programs.filter(p => p.id !== state.selectedProgId);
+      state.selectedProgId = state.programs[0].id;
+      savePrograms();
+      renderPrograms();
+    });
+
+    document.getElementById('prog-code').addEventListener('input', (e) => {
+      document.getElementById('prog-steps-info').textContent = `${e.target.value.length} bytes / 1103 steps`;
+    });
+
+    document.getElementById('btn-stop-prog').addEventListener('click', () => stopProgram('Break'));
+
+    // History
+    function addHistory(title, result, expr, isProg) {
+      state.history.unshift({ title, result, expr, isProg });
+      if (state.history.length > 40) state.history.pop();
+      state.histIdx = -1;
+      try { localStorage.setItem(STORAGE_HIST_KEY, JSON.stringify(state.history)); } catch { /* ignore */ }
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const el = document.getElementById('history-list');
+      if (!state.history.length) {
+        el.innerHTML = '<p class="text-xs text-[var(--muted-foreground)] py-8 text-center">ยังไม่มีประวัติ ลองกดคำนวณหรือรันโปรแกรมบนเครื่องคิดเลข</p>';
+        return;
+      }
+      el.innerHTML = state.history.map((h, i) => `
+        <button type="button" data-hidx="${i}" class="w-full text-left border border-[var(--border)] rounded-lg px-3 py-2 hover:bg-[var(--secondary)] cursor-pointer transition-colors flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-xs font-mono text-[var(--muted-foreground)] truncate">${escapeHtml(h.title)}</div>
+          </div>
+          <div class="text-sm font-semibold font-mono tabular-nums shrink-0 ${h.isProg ? 'text-[var(--link)]' : ''}">${escapeHtml(h.result)}</div>
+        </button>
+      `).join('');
+
+      el.querySelectorAll('[data-hidx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.history[Number(btn.dataset.hidx)];
+          if (item && item.expr) {
+            state.expr = item.expr;
+            state.cursor = state.expr.length;
+            state.justEvaluated = false;
+            state.error = null;
+            renderLCD();
+          }
+        });
+      });
+    }
+
+    document.getElementById('btn-clear-hist').addEventListener('click', () => {
+      state.history = [];
+      try { localStorage.removeItem(STORAGE_HIST_KEY); } catch { /* ignore */ }
+      renderHistory();
+    });
+
+    // Variables & SD
+    function renderVars() {
+      document.getElementById('vars-special').innerHTML = [
+        { k: 'Ans', v: state.ans },
+        { k: 'M', v: state.mem },
+        { k: 'MODE', v: `${state.calcMode}/${state.angleMode}` }
+      ].map(s => `
+        <div class="border border-[var(--border)] rounded-lg px-2.5 py-1.5 flex items-center justify-between bg-[var(--background)]">
+          <span class="font-semibold text-[var(--muted-foreground)]">${s.k}</span>
+          <span class="font-mono font-semibold tabular-nums truncate">${escapeHtml(typeof s.v === 'number' ? String(cleanFloat(s.v)) : s.v)}</span>
+        </div>
+      `).join('');
+
+      const commonOrder = ['A', 'B', 'C', 'D', 'E', 'F', 'X', 'Y', 'Z', 'G', 'H', 'I', 'J', 'K', 'L', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W'];
+      const grid = document.getElementById('vars-grid');
+      grid.innerHTML = commonOrder.map(k => {
+        const val = cleanFloat(state.vars[k] ?? 0);
+        return `
+          <button type="button" data-insvar="${k}" class="border border-[var(--border)] rounded-lg px-2.5 py-1.5 flex items-center justify-between hover:bg-[var(--secondary)] cursor-pointer transition-colors ${val !== 0 ? 'bg-[var(--secondary)]' : ''}">
+            <span class="font-mono font-bold">${k}</span>
+            <span class="font-mono tabular-nums truncate ml-2 text-[var(--muted-foreground)]">${val}</span>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-insvar]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ch = btn.dataset.insvar;
+          if (state.stoPending || state.rclPending) handleVarAction(ch);
+          else insertText(ch);
+          renderLCD();
+        });
+      });
+
+      const sd = computeSD();
+      document.getElementById('sd-summary').innerHTML = [
+        ['n', sd.n], ['x̄', sd.mean], ['σn', sd.pop], ['σn-1', sd.samp]
+      ].map(([l, v]) => `
+        <div class="border border-[var(--border)] rounded-lg px-2.5 py-1.5 flex items-center justify-between bg-[var(--background)]">
+          <span class="text-[var(--muted-foreground)] font-semibold">${l}</span>
+          <span class="font-mono font-semibold tabular-nums">${v}</span>
+        </div>
+      `).join('');
+      document.getElementById('sd-values').textContent = state.sdData.length
+        ? `ข้อมูล: [${state.sdData.join(', ')}]`
+        : 'ยังไม่มีข้อมูล SD';
+    }
+
+    document.getElementById('btn-clear-vars').addEventListener('click', () => {
+      Object.keys(state.vars).forEach(k => state.vars[k] = 0);
+      state.ans = 0;
+      state.mem = 0;
+      renderVars();
+      renderLCD();
+    });
+
+    document.getElementById('btn-clear-sd').addEventListener('click', () => {
+      state.sdData = [];
+      renderVars();
+    });
+
+    // Header toggles
+    document.getElementById('btn-backlight').addEventListener('click', () => {
+      state.backlight = !state.backlight;
+      document.getElementById('lcd-screen').classList.toggle('backlight', state.backlight);
+    });
+    document.getElementById('btn-sound').addEventListener('click', (e) => {
+      state.soundOn = !state.soundOn;
+      e.target.textContent = `🔊 เสียงปุ่ม: ${state.soundOn ? 'เปิด' : 'ปิด'}`;
+      if (state.soundOn) beep(880, 0.03);
+    });
+
+    // =========================================================================
+    // 10. Physical Keyboard Support
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); evaluateNow(); return; }
+      if (e.key === 'Backspace') { e.preventDefault(); backspace(); renderLCD(); return; }
+      if (e.key === 'Escape') { e.preventDefault(); clearAll(); return; }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); moveCursor(-1); renderLCD(); return; }
+      if (e.key === 'ArrowRight') { e.preventDefault(); moveCursor(1); renderLCD(); return; }
+      if (e.key === 'ArrowUp') { e.preventDefault(); replayHistory(-1); renderLCD(); return; }
+      if (e.key === 'ArrowDown') { e.preventDefault(); replayHistory(1); renderLCD(); return; }
+
+      if (/^[0-9.]$/.test(e.key)) { handleDigit(e.key); renderLCD(); return; }
+      if (e.key === '*') { insertText('×'); renderLCD(); return; }
+      if (e.key === '/') { e.preventDefault(); insertText('÷'); renderLCD(); return; }
+      if (['+', '-', '^', '(', ')', ',', '!'].includes(e.key)) { insertText(e.key); renderLCD(); return; }
+      if (/^[a-zA-Z]$/.test(e.key) && !e.ctrlKey && !e.metaKey) {
+        const up = e.key.toUpperCase();
+        if (state.stoPending || state.rclPending) handleVarAction(up);
+        else insertText(up);
+        renderLCD();
+      }
+    });
+
+    // =========================================================================
+    // 11. Boot
+    // =========================================================================
+    buildKeypad('func-grid', FUNC_KEYS);
+    buildKeypad('num-grid', NUM_KEYS);
+    switchPanelTab('programs');
+    renderPrograms();
+    renderHistory();
+    renderVars();
+    renderLCD();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
