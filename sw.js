@@ -1,4 +1,4 @@
-const CACHE_NAME = 'casio-fx4500pa-v1';
+const CACHE_NAME = 'casio-fx4500pa-v3';
 const ASSETS = [
   './',
   './index.html',
