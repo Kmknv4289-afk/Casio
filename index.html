@@ -528,6 +528,10 @@ body,body *,#calculator *{font-family:Warnjai,system-ui,sans-serif!important}
 #man nav{display:flex;gap:8px;margin-bottom:8px}#man nav button{flex:1;padding:8px;border-radius:8px;border:1px solid var(--border)}
 #man nav button.on{background:#2f5f94;color:#fff}#man h3{font-weight:700;margin-top:10px}
 </style>
+<style>#drawer.file>#man,#drawer.file>header{display:none}</style>
+<style>#picker{position:fixed;inset:0;z-index:60;display:none;overflow-y:auto;overscroll-behavior:contain;background:#0d1b2e;padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 16px)}
+#picker button{display:block;width:100%;margin-bottom:10px;padding:16px;border-radius:12px;font-size:18px;text-align:left;background:#e8eef6;color:#0d1b2e}
+#picker .top,#picker .edit{text-align:center;background:#2f5f94;color:#fff}</style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
   <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
@@ -1430,6 +1434,10 @@ A×L→V
     }
 
     function startProgram(progId) {
+      try {
+        if (!progId) progId = localStorage.getItem('lastProg');
+        if (state.programs.some(p => p.id === progId)) { state.selectedProgId = progId; localStorage.setItem('lastProg', progId); }
+      } catch {}
       const prog = state.programs.find(p => p.id === progId);
       if (!prog) return;
       const { stmts, labels } = compileProgram(prog.code);
@@ -1772,7 +1780,7 @@ A×L→V
       { id: 'up', label: '▲', cls: 'k-func k-arrow', sLeg: '▼', action: () => replayHistory(state.shift ? 1 : -1) },
 
       // Row 2: Program & Memory controls
-      { id: 'file', label: 'FILE', cls: 'k-prog', sLeg: 'NEW', action: () => { document.getElementById('drawer').classList.add('open'); switchPanelTab('programs'); } },
+      { id: 'file', label: 'FILE', cls: 'k-prog', sLeg: 'NEW', action: () => { pickProgram(); } },
       { id: 'run', label: 'RUN', cls: 'k-prog', action: () => startProgram(state.selectedProgId) },
       { id: 'wrt', label: 'WRT', cls: 'k-prog', action: () => saveFormula() },
       { id: 'sto', label: 'STO', cls: 'k-func', sLeg: 'FIX', action: () => pressSto() },
@@ -2230,6 +2238,27 @@ A×L→V
       alert('บันทึกแล้ว กดปุ่ม RUN เพื่อใช้สูตร');
     }
 
+    function pickProgram() {
+      let box = document.getElementById('picker');
+      if (!box) { box = document.createElement('div'); box.id = 'picker'; document.body.append(box); }
+      box.innerHTML = '';
+      const add = (text, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.onclick = () => { box.style.display = 'none'; fn(); }; box.append(b); };
+      let last; try { last = localStorage.getItem('lastProg'); } catch {}
+      add('✕ ปิด', 'top', () => {});
+      [...state.programs].sort((a, b) => (b.id === last) - (a.id === last))
+        .forEach(p => add('▶ ' + p.name, 'item', () => startProgram(p.id)));
+      add('✎ สร้าง / แก้ไขโปรแกรม', 'edit', openFiles);
+      box.style.display = 'block'; box.scrollTop = 0;
+    }
+
+    function openFiles() {
+      const d = document.getElementById('drawer');
+      let last; try { last = localStorage.getItem('lastProg'); } catch {}
+      if (state.programs.some(p => p.id === last)) state.selectedProgId = last;
+      switchPanelTab('programs'); renderPrograms();
+      d.classList.add('file', 'open'); d.scrollTop = 0;
+    }
+
     function savePrograms() {
       try { localStorage.setItem(STORAGE_PROGS_KEY, JSON.stringify(state.programs)); } catch { /* ignore */ }
     }
@@ -2491,7 +2520,7 @@ d.append(x,head,...[...main.children].filter(c=>!c.contains(calc)));
 document.body.append(d);
 const b=document.createElement('button');b.id='btn-manual';b.type='button';b.textContent='📖 คู่มือ';
 const strip=calc.querySelector('.calc-brand-strip');strip.style.alignItems='center';strip.insertBefore(b,strip.lastElementChild);
-b.onclick=()=>d.classList.add('open');x.onclick=()=>d.classList.remove('open');
+b.onclick=()=>{d.classList.remove('file');d.classList.add('open');d.scrollTop=0};x.onclick=()=>d.classList.remove('open');
 })();
 </script>
 <script>(function(){const M={"en": ["EN", [["SHIFT / ALPHA", "Press SHIFT for the functions marked top-left, ALPHA for the letters top-right."], ["Calculate", "Type the expression and press EXE. ◀ ▶ move the cursor, DEL deletes, AC clears."], ["Variables", "STO then a letter saves the value. RCL then a letter recalls it."], ["MODE", "1 COMP, 2 SD (statistics), 4 DEG, 5 RAD, 6 GRA, 7 FIX, 8 SCI, 9 NORM"], ["Statistics", "In SD mode type a number, then press DT to add it."], ["Coordinates", "Pol(3,4) gives 5 (stored in X) and 53.13° (stored in Y). Rec( converts back."], ["Degrees-minutes-seconds", "Enter 36°30'15\" with the °'\" key, then EXE."], ["Programs", "?→A asks for a value. A+B→C stores a result. ▲ shows it and waits for EXE. => is a condition. Use Lbl 1 and Goto 1 to jump."]]], "th": ["ไทย", [["SHIFT / ALPHA", "กด SHIFT เพื่อใช้ฟังก์ชันมุมซ้ายบน กด ALPHA เพื่อพิมพ์ตัวอักษรมุมขวาบน"], ["คำนวณ", "พิมพ์สูตรแล้วกด EXE ใช้ ◀ ▶ เลื่อนเคอร์เซอร์ DEL ลบ AC ล้าง"], ["ตัวแปร", "STO ตามด้วยตัวอักษรเพื่อเก็บค่า RCL ตามด้วยตัวอักษรเพื่อเรียกค่า"], ["MODE", "1 COMP, 2 SD (สถิติ), 4 DEG, 5 RAD, 6 GRA, 7 FIX, 8 SCI, 9 NORM"], ["สถิติ", "ในโหมด SD พิมพ์ตัวเลขแล้วกด DT เพื่อเพิ่มข้อมูล"], ["พิกัด", "Pol(3,4) ได้ 5 (เก็บใน X) และ 53.13° (เก็บใน Y) ส่วน Rec( แปลงกลับ"], ["องศา ลิปดา ฟิลิปดา", "ป้อน 36°30'15\" ด้วยปุ่ม °'\" แล้วกด EXE"], ["โปรแกรม", "?→A ถามค่า, A+B→C เก็บผล, ▲ แสดงผลและรอ EXE, => คือเงื่อนไข, ใช้ Lbl 1 และ Goto 1 เพื่อกระโดด"]]], "lo": ["ລາວ", [["SHIFT / ALPHA", "ກົດ SHIFT ເພື່ອໃຊ້ຟັງຊັນມຸມຊ້າຍເທິງ, ກົດ ALPHA ເພື່ອພິມຕົວອັກສອນມຸມຂວາເທິງ"], ["ການຄຳນວນ", "ພິມສູດແລ້ວກົດ EXE. ◀ ▶ ເລື່ອນຕົວຊີ້, DEL ລຶບ, AC ລ້າງ"], ["ຕົວແປ", "STO ຕາມດ້ວຍຕົວອັກສອນເພື່ອເກັບຄ່າ. RCL ຕາມດ້ວຍຕົວອັກສອນເພື່ອເອີ້ນຄ່າ"], ["MODE", "1 COMP, 2 SD (ສະຖິຕິ), 4 DEG, 5 RAD, 6 GRA, 7 FIX, 8 SCI, 9 NORM"], ["ສະຖິຕິ", "ໃນໂໝດ SD ພິມຕົວເລກແລ້ວກົດ DT ເພື່ອເພີ່ມຂໍ້ມູນ"], ["ພິກັດ", "Pol(3,4) ໄດ້ 5 (ເກັບໃນ X) ແລະ 53.13° (ເກັບໃນ Y). Rec( ແປງກັບຄືນ"], ["ອົງສາ ລິບດາ ຟິລິບດາ", "ປ້ອນ 36°30'15\" ດ້ວຍປຸ່ມ °'\" ແລ້ວກົດ EXE"], ["ໂປຣແກຣມ", "?→A ຖາມຄ່າ, A+B→C ເກັບຜົນ, ▲ ສະແດງຜົນແລະລໍຖ້າ EXE, => ແມ່ນເງື່ອນໄຂ, ໃຊ້ Lbl 1 ແລະ Goto 1 ເພື່ອຂ້າມ"]]]},d=document.getElementById('drawer'),m=document.createElement('div');m.id='man';
